@@ -1,0 +1,32 @@
+// Tuples in tuples
+
+var person := {
+    name := "Alice",
+    address := {city := "NYC", zip := 10001},
+    age := 30
+}
+
+print "name = ", person.name
+print "city = ", person.address.city
+print "zip = ", person.address.zip
+print "age = ", person.age
+
+// access by numeric index
+print "person.1 = ", person.1          // name
+print "person.2.1 = ", person.2.1      // city
+print "person.2.2 = ", person.2.2      // zip
+print "person.3 = ", person.3          // age
+
+// tuple concatenation with nested tuples
+var t1 := {a := {x := 1, y := 2}, b := 3}
+var t2 := {c := {z := 4}}
+var t3 := t1 + t2
+print "t3.a.x = ", t3.a.x   // 1
+print "t3.a.y = ", t3.a.y   // 2
+print "t3.b = ", t3.b       // 3
+print "t3.c.z = ", t3.c.z   // 4
+
+// tuple containing an array and another tuple
+var mixed := {arr := [10, 20, 30], tup := {p := 1, q := 2}}
+print "mixed.arr[2] = ", mixed.arr[2]   // 20
+print "mixed.tup.q = ", mixed.tup.q     // 2

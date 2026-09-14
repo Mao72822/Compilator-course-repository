@@ -1,0 +1,24 @@
+// Conditional statements, plus statement separators (; and \n)
+
+var x := 10
+var y := 3
+var a := 5; var b := 7; var c := a + b; print "c = ", c         // Expected answer: c = 12
+
+if x > 5 then
+    print "x > 5"
+else
+    print "x <= 5"
+end
+
+
+if y = 3 => print "y equals 3"                                  // Expected answer: y equals 3
+
+if y > 0 => print "y is positive"                               // Expected answer: y is positive
+
+if x > 0 then
+    if y > 0 then
+        print "both positive"                                   // Expected answer: both positive
+        print "x = ", x                                         // Expected answer: x = 10
+        print "y = ", y                                         // Expected answer: y = 3
+    end
+end

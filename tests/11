@@ -1,0 +1,34 @@
+// Arrays in arrays
+
+var matrix := [[1,2,3], [4,5,6], [7,8,9]]
+print "matrix[1][1] = ", matrix[1][1]   // 1
+print "matrix[2][3] = ", matrix[2][3]   // 6
+print "matrix[3][2] = ", matrix[3][2]   // 8
+
+// modify an element inside a nested array
+matrix[1][1] := 10
+print "after change matrix[1][1] = ", matrix[1][1]   // 10
+
+// extract a row
+var row := matrix[2]   // [4,5,6]
+print "row[2] = ", row[2]   // 5
+
+// sum all elements using nested for-in
+var sum := 0
+for r in matrix loop
+    for c in r loop
+        sum := sum + c
+    end
+end
+print "sum = ", sum   // 10+2+3+4+5+6+7+8+9 = 54
+
+// concatenate arrays of arrays
+var a := [[1],[2]]
+var b := [[3]]
+var c := a + b
+print "c[3][1] = ", c[3][1]   // 3
+
+// array of empty arrays, then fill one
+var emptyNested := [[], []]
+emptyNested[1] := [100, 200]
+print "emptyNested[1][2] = ", emptyNested[1][2]   // 200

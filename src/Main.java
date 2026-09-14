@@ -1,18 +1,12 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
-        String source = """
-                var x := 10;
-                var y := 20.5;
-
-                if x < y then
-                    print "x is smaller"
-                else
-                    print "x is greater"
-                end
-                """;
+        String source = Files.readString(Path.of("tests/19"));
 
         Lexer lexer = new Lexer(source);
 

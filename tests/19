@@ -1,0 +1,37 @@
+// Программа: нахожденние самой большой суммы k подряд идущих чисел (sliding window)
+
+var max_sum := func(array, k) is
+    var window_sum := 0
+    var i := 1
+
+    while i <= k loop
+        window_sum := window_sum + array[i]
+        i := i + 1
+    end
+
+    var best := window_sum
+    var left := 1
+    var right := k + 1
+
+    while right <= 5 loop
+        window_sum := window_sum - array[left]
+        window_sum := window_sum + array[right]
+
+        if window_sum > best then
+            best := window_sum
+        end
+
+        left := left + 1
+        right := right + 1
+    end
+
+    return best
+end
+
+var numbers := [1, 2, 3, 4, 5]
+var result := max_sum(numbers, 3)
+
+print result
+
+// Ожидаемый результат:
+// 12

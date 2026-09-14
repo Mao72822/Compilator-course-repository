@@ -1,0 +1,20 @@
+// Сoncatenation of strings, arrays, and tuples
+
+var s1 := "abc"
+var s2 := "123"
+var s3 := s1 + s2
+print s3            // Expected answer: abc123
+
+
+var arr1 := [1, 2]
+var arr2 := [3, 4, "abcd"]
+var arr3 := arr1 + arr2
+print arr3[1], arr3[2], arr3[3], arr3[4], arr3[5]    // Expected answer: 1 2 3 4 abcd
+print arr3                                          // Expected answer: [1, 2, 3, 4, "abcd"]
+
+
+var t1 := {x:=5, y:=6}
+var t2 := {n:=7, a+b}
+var t3 := t1 + t2
+print t3.x, t3.y, t3.n      // Expected answer: 5 6 7
+print t3                    // Expected answer: {x:=5, y:=6, n:=7, a+b}
