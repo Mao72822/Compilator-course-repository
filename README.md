@@ -1,1 +1,22 @@
 # Compilator-course-repository
+
+### Test Description
+1. Basic arithmetic
+2. Basic if else
+3. Loop with exit
+4. Array with for in
+5. Function as a value
+6. Concatenation of strings, arryays, and tuples
+7. Dynamic type change, is operator
+8. Conditional statements, statement separators (; and \n)
+9. Arithmetic and unary operators
+10. Comparisons and logical operations
+11. Arrays in arrays
+12. Tuples in tuples
+13. High-order functions
+14. High-order functions and nested structures
+15. Binary search
+16. Программа нахождения 2 чисел, сумма который равна третьему числу, с помощью 2 указателей
+17. Программа для переворачивания массива
+18. Bubble sort
+19. Программа: нахожденние самой большой суммы k подряд идущих чисел (sliding window)
