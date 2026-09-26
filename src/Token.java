@@ -1,11 +1,29 @@
 public class Token {
+
     public enum Type {
         // Keywords
-        VAR, IF, THEN, ELSE, END,
-        WHILE, FOR, IN, LOOP,
-        EXIT, RETURN, PRINT,
-        IS, NOT, AND, OR, XOR,
-        TRUE, FALSE, NONE,
+        VAR,
+        IF,
+        THEN,
+        ELSE,
+        END,
+        WHILE,
+        FOR,
+        IN,
+        LOOP,
+        EXIT,
+        RETURN,
+        PRINT,
+
+        IS,
+        NOT,
+        AND,
+        OR,
+        XOR,
+
+        TRUE,
+        FALSE,
+        NONE,
         FUNC,
 
         // Literals
@@ -15,30 +33,31 @@ public class Token {
         IDENTIFIER,
 
         // Operators
-        PLUS,
-        MINUS,
-        MULTIPLY,
-        DIVIDE,
-        ASSIGN,       // :=
-        EQUAL,        // =
-        NOT_EQUAL,    // /=
-        LESS,         // <
-        LESS_EQUAL,   // <=
-        GREATER,      // >
-        GREATER_EQUAL,// >=
-        ARROW,        // =>
-        RANGE,        // ..
+        PLUS,           // +
+        MINUS,          // -
+        MULTIPLY,       // *
+        DIVIDE,         // /
+        ASSIGN,         // :=
+        EQUAL,          // =
+        NOT_EQUAL,      // /=
+        LESS,           // <
+        LESS_EQUAL,     // <=
+        GREATER,        // >
+        GREATER_EQUAL,  // >=
+        ARROW,          // =>
+        RANGE,          // ..
 
         // Delimiters
-        LPAREN,       // (
-        RPAREN,       // )
-        LBRACKET,     // [
-        RBRACKET,     // ]
-        LBRACE,       // {
-        RBRACE,       // }
-        COMMA,        // ,
-        DOT,          // .
-        SEMICOLON,    // ;
+        LPAREN,         // (
+        RPAREN,         // )
+        LBRACKET,       // [
+        RBRACKET,       // ]
+        LBRACE,         // {
+        RBRACE,         // }
+        COMMA,          // ,
+        DOT,            // .
+        SEMICOLON,      // ;
+        NEWLINE,        // \n
 
         EOF
     }

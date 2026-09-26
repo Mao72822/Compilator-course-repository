@@ -64,8 +64,21 @@ public class Lexer {
 
     private Token nextToken() {
         char c = currentChar();
+
         int startLine = line;
         int startColumn = column;
+
+        // Newline is an end-of-statement token
+        if (c == '\n') {
+            advance();
+
+            return new Token(
+                    Token.Type.NEWLINE,
+                    "\\n",
+                    startLine,
+                    startColumn
+            );
+        }
 
         // Identifier or keyword
         if (Character.isLetter(c) || c == '_') {
@@ -84,54 +97,174 @@ public class Lexer {
 
         // Two-character operators
         if (match(":=")) {
-            return token(Token.Type.ASSIGN, ":=", startLine, startColumn);
+            return token(
+                    Token.Type.ASSIGN,
+                    ":=",
+                    startLine,
+                    startColumn
+            );
         }
 
         if (match("=>")) {
-            return token(Token.Type.ARROW, "=>", startLine, startColumn);
+            return token(
+                    Token.Type.ARROW,
+                    "=>",
+                    startLine,
+                    startColumn
+            );
         }
 
         if (match("..")) {
-            return token(Token.Type.RANGE, "..", startLine, startColumn);
+            return token(
+                    Token.Type.RANGE,
+                    "..",
+                    startLine,
+                    startColumn
+            );
         }
 
         if (match("<=")) {
-            return token(Token.Type.LESS_EQUAL, "<=", startLine, startColumn);
+            return token(
+                    Token.Type.LESS_EQUAL,
+                    "<=",
+                    startLine,
+                    startColumn
+            );
         }
 
         if (match(">=")) {
-            return token(Token.Type.GREATER_EQUAL, ">=", startLine, startColumn);
+            return token(
+                    Token.Type.GREATER_EQUAL,
+                    ">=",
+                    startLine,
+                    startColumn
+            );
         }
 
         if (match("/=")) {
-            return token(Token.Type.NOT_EQUAL, "/=", startLine, startColumn);
+            return token(
+                    Token.Type.NOT_EQUAL,
+                    "/=",
+                    startLine,
+                    startColumn
+            );
         }
 
         // One-character tokens
         advance();
 
         return switch (c) {
-            case '+' -> new Token(Token.Type.PLUS, "+", startLine, startColumn);
-            case '-' -> new Token(Token.Type.MINUS, "-", startLine, startColumn);
-            case '*' -> new Token(Token.Type.MULTIPLY, "*", startLine, startColumn);
-            case '/' -> new Token(Token.Type.DIVIDE, "/", startLine, startColumn);
+            case '+' -> new Token(
+                    Token.Type.PLUS,
+                    "+",
+                    startLine,
+                    startColumn
+            );
 
-            case '=' -> new Token(Token.Type.EQUAL, "=", startLine, startColumn);
-            case '<' -> new Token(Token.Type.LESS, "<", startLine, startColumn);
-            case '>' -> new Token(Token.Type.GREATER, ">", startLine, startColumn);
+            case '-' -> new Token(
+                    Token.Type.MINUS,
+                    "-",
+                    startLine,
+                    startColumn
+            );
 
-            case '(' -> new Token(Token.Type.LPAREN, "(", startLine, startColumn);
-            case ')' -> new Token(Token.Type.RPAREN, ")", startLine, startColumn);
+            case '*' -> new Token(
+                    Token.Type.MULTIPLY,
+                    "*",
+                    startLine,
+                    startColumn
+            );
 
-            case '[' -> new Token(Token.Type.LBRACKET, "[", startLine, startColumn);
-            case ']' -> new Token(Token.Type.RBRACKET, "]", startLine, startColumn);
+            case '/' -> new Token(
+                    Token.Type.DIVIDE,
+                    "/",
+                    startLine,
+                    startColumn
+            );
 
-            case '{' -> new Token(Token.Type.LBRACE, "{", startLine, startColumn);
-            case '}' -> new Token(Token.Type.RBRACE, "}", startLine, startColumn);
+            case '=' -> new Token(
+                    Token.Type.EQUAL,
+                    "=",
+                    startLine,
+                    startColumn
+            );
 
-            case ',' -> new Token(Token.Type.COMMA, ",", startLine, startColumn);
-            case '.' -> new Token(Token.Type.DOT, ".", startLine, startColumn);
-            case ';' -> new Token(Token.Type.SEMICOLON, ";", startLine, startColumn);
+            case '<' -> new Token(
+                    Token.Type.LESS,
+                    "<",
+                    startLine,
+                    startColumn
+            );
+
+            case '>' -> new Token(
+                    Token.Type.GREATER,
+                    ">",
+                    startLine,
+                    startColumn
+            );
+
+            case '(' -> new Token(
+                    Token.Type.LPAREN,
+                    "(",
+                    startLine,
+                    startColumn
+            );
+
+            case ')' -> new Token(
+                    Token.Type.RPAREN,
+                    ")",
+                    startLine,
+                    startColumn
+            );
+
+            case '[' -> new Token(
+                    Token.Type.LBRACKET,
+                    "[",
+                    startLine,
+                    startColumn
+            );
+
+            case ']' -> new Token(
+                    Token.Type.RBRACKET,
+                    "]",
+                    startLine,
+                    startColumn
+            );
+
+            case '{' -> new Token(
+                    Token.Type.LBRACE,
+                    "{",
+                    startLine,
+                    startColumn
+            );
+
+            case '}' -> new Token(
+                    Token.Type.RBRACE,
+                    "}",
+                    startLine,
+                    startColumn
+            );
+
+            case ',' -> new Token(
+                    Token.Type.COMMA,
+                    ",",
+                    startLine,
+                    startColumn
+            );
+
+            case '.' -> new Token(
+                    Token.Type.DOT,
+                    ".",
+                    startLine,
+                    startColumn
+            );
+
+            case ';' -> new Token(
+                    Token.Type.SEMICOLON,
+                    ";",
+                    startLine,
+                    startColumn
+            );
 
             default -> throw error(
                     "Unexpected character: '" + c + "'"
@@ -156,7 +289,12 @@ public class Lexer {
             type = Token.Type.IDENTIFIER;
         }
 
-        return new Token(type, value, startLine, startColumn);
+        return new Token(
+                type,
+                value,
+                startLine,
+                startColumn
+        );
     }
 
     private Token number(int startLine, int startColumn) {
@@ -200,16 +338,12 @@ public class Lexer {
 
     private Token string(int startLine, int startColumn) {
         char quote = currentChar();
+
         advance();
 
         StringBuilder value = new StringBuilder();
 
         while (!isAtEnd() && currentChar() != quote) {
-            if (currentChar() == '\n') {
-                line++;
-                column = 0;
-            }
-
             value.append(currentChar());
             advance();
         }
@@ -234,13 +368,19 @@ public class Lexer {
         do {
             changed = false;
 
-            // Spaces, tabs, newlines
-            while (!isAtEnd() && Character.isWhitespace(currentChar())) {
-                advance();
-                changed = true;
+            // Spaces, tabs and carriage returns.
+            while (!isAtEnd()) {
+                char c = currentChar();
+
+                if (c == ' ' || c == '\t' || c == '\r') {
+                    advance();
+                    changed = true;
+                } else {
+                    break;
+                }
             }
 
-            // // comment
+            // Single-line comments
             if (!isAtEnd()
                     && currentChar() == '/'
                     && peek() == '/') {
@@ -277,7 +417,12 @@ public class Lexer {
             int line,
             int column
     ) {
-        return new Token(type, value, line, column);
+        return new Token(
+                type,
+                value,
+                line,
+                column
+        );
     }
 
     private char currentChar() {
