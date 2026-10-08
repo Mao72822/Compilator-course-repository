@@ -1,0 +1,11 @@
+var i := 1
+var sum := 0
+
+loop
+    sum := sum + i
+    i := i + 1
+
+    if i > 5 => exit
+end
+
+print sum

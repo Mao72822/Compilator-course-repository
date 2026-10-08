@@ -1,0 +1,39 @@
+// Higher-order functions + nested structures
+
+var map := func(arr, f) is
+    var res := []
+    for x in arr loop
+        res := res + [f(x)]
+    end
+    return res
+end
+
+// map on a simple array
+var nums := [1, 2, 3]
+var doubled := map(nums, func(x) => x * 2)
+print "doubled: ", doubled[1], doubled[2], doubled[3]   // 2 4 6
+
+// map on an array of arrays: sum each row
+var matrix := [[1,2,3], [4,5,6], [7,8,9]]
+var rowSums := map(matrix, func(row) => row[1] + row[2] + row[3])
+print "row sums: ", rowSums[1], rowSums[2], rowSums[3]   // 6 15 24
+
+// map on an array of tuples: extract a field
+var people := [
+    {name := "Alice", age := 30},
+    {name := "Bob", age := 25}
+]
+var names := map(people, func(p) => p.name)
+print "names: ", names[1], names[2]   // Alice Bob
+
+// function that takes a tuple and a function, applies the function to fields
+var applyToTuple := func(tup, f) => f(tup.a, tup.b)
+var sumTuple := func(x, y) => x + y
+var t := {a := 10, b := 20}
+print "applyToTuple(t, sumTuple) = ", applyToTuple(t, sumTuple)   // 30
+
+// function returning a function that uses a captured array
+var makeArrayAdder := func(arr) => func(x) => arr[1] + x
+var arr := [100, 200]
+var addFirst := makeArrayAdder(arr)
+print "addFirst(5) = ", addFirst(5)   // 105

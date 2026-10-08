@@ -1,0 +1,7 @@
+var x := 10
+
+if x > 5 and x < 20 then
+    print "inside"
+else
+    print "outside"
+end

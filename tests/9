@@ -1,0 +1,25 @@
+// Arithmetic and unary operators
+
+var a := 10
+var b := 3
+var c := 2.5
+var d := 4.0
+print "a = ", a, "b = ", b, "c = ", c, "d = ", d
+
+print "a + b = ", a + b          // a + b = 13
+print "a - b = ", a - b          // a - b = 7
+print "a * b = ", a * b          // a * b = 30   
+print "a / b = ", a / b          // a / b = 3
+print "a + c = ", a + c          // a + c = 12.5
+print "a - c = ", a - c          // a - c = 7.5
+print "a * c = ", a * c          // a * c = 25.0   
+print "a / c = ", a / c          // a / c = 4.0
+print "c + d = ", c + d          // c + d = 6.5
+print "c - d = ", c - d          // c - d = -1.5
+print "c * d = ", c * d          // c * d = 10.0   
+print "c / d = ", c / d          // c / d = 0.625   
+
+print "+a = ", +a                // +a = 10   
+print "-a = ", -a                // -a = -10   
+print "+c = ", +c                // +c = 2.5   
+print "-c = ", -c                // -c = -2.5

@@ -1,0 +1,34 @@
+// Dynamic type change, is operator
+
+var v := none
+print v is int      // false
+print v is none     // true
+
+v := 42
+print v is int      // true
+print v is real     // false
+
+v := 3.14
+print v is real     // true
+print v is bool     // false
+
+v := "text"
+print v is string   // true
+print v is int      // false
+
+v := false
+print v is {}       // false
+print v is bool     // true
+
+v := [1,2,3]
+print v is []       // true
+print v[2] is int   // true
+
+v := {a:=1}
+print v is {}       // true
+print v.a is real   // false
+print v.1 is int    // true
+
+v := func(x) => x+1
+print v is int      // false
+print v is func     // true

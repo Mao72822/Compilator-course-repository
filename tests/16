@@ -1,0 +1,29 @@
+// Программа нахождения 2 чисел, сумма который равна третьему числу, с помощью 2 указателей
+
+var two_sum := func(array, target) is
+    var left := 1
+    var right := 5
+
+    while left < right loop
+        var sum := array[left] + array[right]
+
+        if sum = target then
+            print array[left], array[right]
+            return
+        end
+
+        if sum < target then
+            left := left + 1
+        else
+            right := right - 1
+        end
+    end
+
+    print "Not found"
+end
+
+var numbers := [1, 2, 4, 6, 8]
+two_sum(numbers, 10)
+
+// Ожидаемый вывод
+// 2 8

@@ -1,0 +1,27 @@
+// High-order functions
+
+var apply := func(f, x) => f(x)
+var double := func(x) => x * 2
+print "apply(double, 5) = ", apply(double, 5)   // 10
+
+// function that returns a function
+var makeAdder := func(x) => func(y) => x + y
+var add5 := makeAdder(5)
+print "add5(3) = ", add5(3)                     // 8
+print "makeAdder(10)(2) = ", makeAdder(10)(2)   // 12
+
+// function composition
+var compose := func(f, g) => func(x) => f(g(x))
+var add1 := func(x) => x + 1
+var times2 := func(x) => x * 2
+var h := compose(add1, times2)
+print "h(5) = ", h(5)   // add1(times2(5)) = add1(10) = 11
+
+// apply a function twice
+var applyTwice := func(f, x) => f(f(x))
+print "applyTwice(add1, 5) = ", applyTwice(add1, 5)   // 7
+
+// function returning a function that takes a function
+var makeApply := func(f) => func(x) => f(x)
+var applyDouble := makeApply(double)
+print "applyDouble(6) = ", applyDouble(6)   // 12

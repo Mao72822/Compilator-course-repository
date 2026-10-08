@@ -1,0 +1,25 @@
+// Comparisons and logical operations
+
+var a := 10; var b := 3; var c := 2.5; var d := 4.0
+print "a = ", a, "b = ", b, "c = ", c, "d = ", d
+
+print "a < b = ", a < b         // a < b = false
+print "a > b = ", a > b         // a > b = true
+print "a <= b = ", a <= b       // a <= b = false
+print "a >= b = ", a >= b       // a >= b = true
+print "a = b = ", a = b         // a = b = false
+print "a /= b = ", a /= b       // a /= b = true
+
+print "a < c  = ", a < c        // a < c = false
+print "a > c  = ", a > c        // a > c  = true
+print "a = c  = ", a = c        // a = c  = false
+print "c = 2.5 = ", c = 2.5     // c = 2.5 = true
+
+
+var p := true
+var q := false
+
+print "p and q = ", p and q     // p and q = false
+print "p or q = ", p or q       // p or q = true
+print "p xor q = ", p xor q     // p xor q = true
+print "not p = ", not p         // not p = false

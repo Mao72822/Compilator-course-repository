@@ -1,0 +1,8 @@
+var numbers := [10, 20, 30, 40]
+var sum := 0
+
+for x in numbers loop
+     sum := sum + x
+end
+
+print sum

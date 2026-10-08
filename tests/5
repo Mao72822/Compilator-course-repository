@@ -1,0 +1,4 @@
+var square := func(x) => x * x
+var a := square(5)
+
+print a

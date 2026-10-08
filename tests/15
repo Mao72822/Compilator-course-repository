@@ -1,0 +1,29 @@
+// Программа binary search
+
+var binary_search := func(array, target) is
+    var left := 1
+    var right := 5
+
+    while left <= right loop
+        var mid := (left + right) / 2
+
+        if array[mid] = target then
+            return mid
+        else
+            if array[mid] < target then
+                left := mid + 1
+            else
+                right := mid - 1
+            end
+        end
+    end
+
+    return none
+end
+
+var numbers := [1, 3, 5, 7, 9]
+var result := binary_search(numbers, 7)
+
+print result
+
+// Ожидаемый вывод: 3

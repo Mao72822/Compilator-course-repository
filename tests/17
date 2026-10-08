@@ -1,0 +1,25 @@
+// Программа для переворачивания массива
+
+var reverse := func(array) is
+    var left := 1
+    var right := 5
+
+    while left < right loop
+        var temp := array[left]
+        array[left] := array[right]
+        array[right] := temp
+
+        left := left + 1
+        right := right - 1
+    end
+
+    return array
+end
+
+var numbers := [1, 2, 3, 4, 5]
+var result := reverse(numbers)
+
+print result
+
+// Ожидаемый результат:
+// [5, 4, 3, 2, 1]
