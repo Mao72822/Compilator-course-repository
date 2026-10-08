@@ -1,3 +1,5 @@
+package Lexer;
+
 public class Token {
 
     public enum Type {
