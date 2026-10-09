@@ -6,27 +6,29 @@ import SyntaxAnalyzer.SyntaxException;
 
 void main() throws IOException {
 
-    String source = Files.readString(Path.of("tests/20 (extra)"));
-    //String source = Files.readString(Path.of("tests/1"));
+    //String source = Files.readString(Path.of("tests/20 (extra)"));
+    for (int i = 1; i < 20; i++) {
+        String source = Files.readString(Path.of("tests/" + i));
 
-    Lexer lexer = new Lexer(source);
+        Lexer lexer = new Lexer(source);
 
-    List<Token> tokens = lexer.tokenize();
+        List<Token> tokens = lexer.tokenize();
 
-    for (Token token : tokens) {
-        IO.println(token);
-    }
+        for (Token token : tokens) {
+            IO.println(token);
+        }
 
-    try {
-        SyntaxAnalyzer analyzer = new SyntaxAnalyzer(tokens);
-        Program program = analyzer.parse();
+        try {
+            SyntaxAnalyzer analyzer = new SyntaxAnalyzer(tokens);
+            Program program = analyzer.parse();
 
-        IO.println();
-        IO.println("Parsed successfully:");
-        print(program, 0);
-    } catch (SyntaxException e) {
-        IO.println();
-        IO.println("Invalid syntax: " + e.getMessage());
+            IO.println();
+            IO.println("Parsed successfully:");
+            print(program, 0);
+        } catch (SyntaxException e) {
+            IO.println();
+            IO.println("Invalid syntax: " + e.getMessage());
+        }
     }
 }
 
