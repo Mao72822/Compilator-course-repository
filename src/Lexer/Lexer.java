@@ -1,3 +1,5 @@
+package Lexer;
+
 import java.util.*;
 
 public class Lexer {
@@ -6,6 +8,7 @@ public class Lexer {
     private int position = 0;
     private int line = 1;
     private int column = 1;
+    private Token.Type previousType = null;
 
     private static final Map<String, Token.Type> KEYWORDS = new HashMap<>();
 
@@ -49,7 +52,9 @@ public class Lexer {
                 break;
             }
 
-            tokens.add(nextToken());
+            Token token = nextToken();
+            previousType = token.getType();
+            tokens.add(token);
         }
 
         tokens.add(new Token(
@@ -305,7 +310,8 @@ public class Lexer {
         }
 
         // Real number
-        if (!isAtEnd()
+        if (previousType != Token.Type.DOT
+                && !isAtEnd()
                 && currentChar() == '.'
                 && position + 1 < input.length()
                 && Character.isDigit(input.charAt(position + 1))) {
