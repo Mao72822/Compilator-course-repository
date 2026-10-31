@@ -3,7 +3,7 @@ package AST;
 /**
  * Boolean literal {@code true} / {@code false}.
  */
-public class BoolLit extends AbstractNode implements Expr {
+public final class BoolLit extends AbstractNode implements Expr {
 
     private final boolean value;
 

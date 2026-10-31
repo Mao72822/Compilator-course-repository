@@ -1,0 +1,23 @@
+// A function can call itself, but cannot use a name declared later (strict rule)
+
+var fact := func(n) is          // ok: recursion
+    if n <= 1 then
+        return 1
+    end
+    return n * fact(n - 1)
+end
+print fact(5)
+
+var isEven := func(n) is
+    if n = 0 then
+        return true
+    end
+    return isOdd(n - 1)         // error: 'isOdd' is not declared (it is declared below)
+end
+var isOdd := func(n) is
+    if n = 0 then
+        return false
+    end
+    return isEven(n - 1)
+end
+print isEven(4)

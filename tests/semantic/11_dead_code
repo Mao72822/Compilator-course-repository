@@ -1,0 +1,27 @@
+// Optimization: statements after 'return' or 'exit' are removed
+
+var f := func(x) is
+    if x > 0 then
+        return 1
+        print "dead"            // removed (warning: unreachable code)
+    end
+    return 0
+    print "dead too"            // removed (warning: unreachable code)
+end
+
+var i := 0
+loop
+    i := i + 1
+    if i > 2 then
+        exit
+        i := 100                // removed (warning: unreachable code)
+    end
+end
+
+var g := func() is
+    if true then                // the condition is constant, so 'return' moves up
+        return "yes"
+    end
+    return "no"                 // removed: it is now after a 'return'
+end
+print f(5), i, g()

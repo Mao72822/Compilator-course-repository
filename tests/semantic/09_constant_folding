@@ -1,0 +1,12 @@
+// Optimization: constant folding
+
+var a := 2 * 3 + 1              // -> 7
+var b := 10 / 3                 // -> 3 (int / int is int)
+var c := 10 / 4.0               // -> 2.5
+var s := "abc" + "123"          // -> "abc123"
+var p := not (1 < 2) or true    // -> true
+var n := -(5 - 8)               // -> 3
+var k := 5 is int               // -> true
+var l := [1, 2] is []           // -> true
+var m := a + 2 * 3              // -> a + 6 (a is a variable)
+print a, b, c, s, p, n, k, l, m

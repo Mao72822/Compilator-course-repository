@@ -4,7 +4,7 @@ package AST;
  * {@code Return : RETURN [ Expression ]}.
  * {@code value} is {@code null} when no expression follows ({@code return}).
  */
-public class ReturnStmt extends AbstractNode implements Stmt {
+public final class ReturnStmt extends AbstractNode implements Stmt {
 
     private final Expr value;
 

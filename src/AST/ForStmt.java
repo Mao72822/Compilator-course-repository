@@ -9,7 +9,7 @@ import java.util.List;
  * {@code end == null} means "iterate over the array/tuple {@code start}",
  * otherwise it is a range {@code start..end}.
  */
-public class ForStmt extends AbstractNode implements Stmt {
+public final class ForStmt extends AbstractNode implements Stmt {
 
     private final String varName;
     private final Expr start;

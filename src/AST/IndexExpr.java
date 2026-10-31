@@ -3,7 +3,7 @@ package AST;
 /**
  * Index access: {@code target[ index ]}.
  */
-public class IndexExpr extends AbstractNode implements Expr {
+public final class IndexExpr extends AbstractNode implements Expr {
 
     private final Expr target;
     private final Expr index;

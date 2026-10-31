@@ -5,7 +5,7 @@ package AST;
  * {@code Expression}, {@code Relation}, {@code Factor} and {@code Term}
  * into this single node.
  */
-public class BinaryExpr extends AbstractNode implements Expr {
+public final class BinaryExpr extends AbstractNode implements Expr {
 
     private final BinaryOp op;
     private final Expr left;

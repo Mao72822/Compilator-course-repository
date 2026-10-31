@@ -6,7 +6,7 @@ import java.util.List;
  * Root of the program: {@code Program : Block EOF}.
  * Holds an immutable list of top-level statements.
  */
-public class Program extends AbstractNode {
+public final class Program extends AbstractNode {
 
     private final List<Stmt> statements;
 

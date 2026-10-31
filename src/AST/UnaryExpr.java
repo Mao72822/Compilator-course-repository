@@ -3,7 +3,7 @@ package AST;
 /**
  * A prefix unary operation: {@code +x}, {@code -x} or {@code not x}.
  */
-public class UnaryExpr extends AbstractNode implements Expr {
+public final class UnaryExpr extends AbstractNode implements Expr {
 
     private final UnaryOp op;
     private final Expr operand;

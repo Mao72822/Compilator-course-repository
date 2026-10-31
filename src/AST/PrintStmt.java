@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * {@code Print : PRINT Expression { COMMA Expression }}.
  */
-public class PrintStmt extends AbstractNode implements Stmt {
+public final class PrintStmt extends AbstractNode implements Stmt {
 
     private final List<Expr> values;
 

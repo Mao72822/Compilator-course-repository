@@ -1,0 +1,12 @@
+// Error: using a variable that is not declared
+
+print count                     // error: 'count' is not declared
+print count + 1                 // reported only once
+
+var y := y + 1                  // error: 'y' is not declared yet on the right side
+
+if true then
+    var inner := 1
+    print inner
+end
+print inner                     // error: 'inner' is not visible outside the 'if'

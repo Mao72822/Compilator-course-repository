@@ -269,10 +269,12 @@ Statement start tokens (anything else → error "expected statement"):
    empty blocks (`loop end`).
 10. **Accessors only after a name.** `(f)(1)`, `[1,2][1]`, `{a:=1}.a` are not allowed.
 11. **Types are checked at runtime, not in the grammar.** For example `-[1, 2]`,
-    `not "abc"`, `1 + "a"`, `for i in 5 loop` are syntactically correct and give a
-    runtime error in the interpreter.
+    `not "abc"`, `1 + "a"`, `for i in 5 loop` are syntactically correct. When the
+    types are known from literals (as in these examples), the semantic checker reports
+    the error before running (`semantics.md`, section 3); otherwise the interpreter does.
 12. **Checked after parsing (not in the grammar):** `exit` only inside a loop,
     `return` only inside a function, no two variables with the same name in one scope.
+    These checks are described in `semantics.md`.
 
 ---
 

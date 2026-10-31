@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Tuple literal: {@code { e1, e2, ... }}.
  */
-public class TupleLit extends AbstractNode implements Expr {
+public final class TupleLit extends AbstractNode implements Expr {
 
     private final List<TupleElem> elements;
 

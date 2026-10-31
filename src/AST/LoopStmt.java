@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * An infinite loop: {@code ForLoop} without a header, i.e. {@code loop ... end}.
  */
-public class LoopStmt extends AbstractNode implements Stmt {
+public final class LoopStmt extends AbstractNode implements Stmt {
 
     private final List<Stmt> body;
 

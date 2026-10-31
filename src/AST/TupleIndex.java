@@ -3,7 +3,7 @@ package AST;
 /**
  * Tuple access by numeric index: {@code target . 2}.
  */
-public class TupleIndex extends AbstractNode implements Expr {
+public final class TupleIndex extends AbstractNode implements Expr {
 
     private final Expr target;
     private final int index;

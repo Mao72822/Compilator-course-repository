@@ -1,0 +1,17 @@
+// Error: 'exit' outside of a loop
+
+exit                            // error: 'exit' is used outside of a loop
+
+var i := 0                      // warning: unreachable code (it is after 'exit')
+loop
+    i := i + 1
+    if i > 3 => exit            // ok
+end
+
+while i > 0 loop
+    var stop := func() is
+        exit                    // error: a function body is not part of the loop around it
+    end
+    stop()
+    i := i - 1
+end

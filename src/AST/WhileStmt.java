@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * {@code WhileLoop : WHILE Expression LoopBody}.
  */
-public class WhileStmt extends AbstractNode implements Stmt {
+public final class WhileStmt extends AbstractNode implements Stmt {
 
     private final Expr cond;
     private final List<Stmt> body;

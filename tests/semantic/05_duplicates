@@ -1,0 +1,14 @@
+// Error: the same name declared twice in one scope
+
+var a := 1, a := 2              // error: 'a' is already declared in this scope
+
+var f := func(x, x) => x        // error: parameter 'x' is declared twice
+
+var t := {p := 1, p := 2}       // error: tuple element 'p' is declared twice
+
+var b := 1
+if b > 0 then
+    var b := 2                  // ok: a new scope, this 'b' hides the outer one
+    print b
+end
+print a, f(1, 2), t

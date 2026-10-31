@@ -3,7 +3,7 @@ package AST;
 /**
  * Field access by name: {@code target . name}.
  */
-public class FieldAccess extends AbstractNode implements Expr {
+public final class FieldAccess extends AbstractNode implements Expr {
 
     private final Expr target;
     private final String name;

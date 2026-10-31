@@ -4,7 +4,7 @@ package AST;
  * Assignment statement: {@code Reference := Expression}.
  * The target must not end with a call (checked elsewhere).
  */
-public class Assign extends AbstractNode implements Stmt {
+public final class Assign extends AbstractNode implements Stmt {
 
     private final Expr target;
     private final Expr value;

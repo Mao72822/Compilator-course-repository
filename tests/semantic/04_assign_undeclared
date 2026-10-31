@@ -1,0 +1,7 @@
+// Error: assignment to a variable that is not declared
+
+z := 10                         // error: 'z' is not declared (use 'var z := 10')
+
+var arr := [1, 2, 3]
+arr[1] := 5                     // ok
+print arr

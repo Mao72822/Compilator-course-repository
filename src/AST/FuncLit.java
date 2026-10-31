@@ -9,7 +9,7 @@ import java.util.List;
  * {@code body} is a single {@link ReturnStmt}. The interpreter only handles
  * this one representation (grammar.md section 6.4).
  */
-public class FuncLit extends AbstractNode implements Expr {
+public final class FuncLit extends AbstractNode implements Expr {
 
     private final List<String> params;
     private final List<Stmt> body;

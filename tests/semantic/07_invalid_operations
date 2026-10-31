@@ -1,0 +1,28 @@
+// Errors: operations that always fail, found before running the program
+
+print 1 + "a"                   // error: operator '+' cannot be applied to int and string
+print -[1, 2]                   // error: operator '-' cannot be applied to array
+print not "abc"                 // error: operator 'not' cannot be applied to string
+print (1 < 2) + 1               // error: operator '+' cannot be applied to bool and int
+print 10 / 0                    // error: division by zero
+print [1] + {a := 1}            // error: operator '+' cannot be applied to array and tuple
+
+if 1 then                       // error: condition of 'if' must be bool, found int
+    print "one"
+end
+
+for i in 5 loop                 // error: cannot iterate over int
+    print i
+end
+
+for i in 1..2.5 loop            // error: range bounds must be int, found real
+    print i
+end
+
+var t := {a := 1}
+print t.0                       // error: tuple elements are numbered from 1, found .0
+
+var arr := [1, 2]
+print arr["one"]                // error: index must be int, found string
+
+print 1 + 2.5, "a" + "b", [1] + [2], 1 = "a"    // ok

@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Array literal: {@code [ e1, e2, ... ]}.
  */
-public class ArrayLit extends AbstractNode implements Expr {
+public final class ArrayLit extends AbstractNode implements Expr {
 
     private final List<Expr> elements;
 

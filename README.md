@@ -20,3 +20,19 @@
 17. Программа для переворачивания массива
 18. Bubble sort
 19. Программа: нахожденние самой большой суммы k подряд идущих чисел (sliding window)
+
+### Semantic tests (`tests/semantic/`)
+1. `return` outside of a function
+2. `exit` outside of a loop
+3. Undeclared variables
+4. Assignment to an undeclared variable
+5. Duplicate names (variables, parameters, tuple elements)
+6. Recursion is allowed, mutual recursion is not
+7. Operations that always fail (`1 + "a"`, `for i in 5`, ...)
+8. Warnings: unused variables, unreachable code
+9. Optimization: constant folding
+10. Optimization: constant `if` / `while` conditions
+11. Optimization: dead code after `return` / `exit`
+12. Optimization: unused variables
+
+The rules are described in `docs/semantics.md`.

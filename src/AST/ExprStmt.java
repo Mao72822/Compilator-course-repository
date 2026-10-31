@@ -5,7 +5,7 @@ package AST;
  * {@code CallStatement : Reference} where the reference ends with a call.
  * The wrapped expression is always a {@link CallExpr}.
  */
-public class ExprStmt extends AbstractNode implements Stmt {
+public final class ExprStmt extends AbstractNode implements Stmt {
 
     private final Expr call;
 

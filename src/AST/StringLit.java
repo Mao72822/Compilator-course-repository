@@ -3,7 +3,7 @@ package AST;
 /**
  * A string literal. The quoted quotes are stripped by the lexer.
  */
-public class StringLit extends AbstractNode implements Expr {
+public final class StringLit extends AbstractNode implements Expr {
 
     private final String value;
 

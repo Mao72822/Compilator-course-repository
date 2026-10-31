@@ -1,0 +1,15 @@
+// Optimization: unused variables
+
+var log := func(x) is
+    print x
+    return x
+end
+
+var a := 5                      // unused, value is a literal: removed
+var b := [1, 2, {c := 3}]       // unused, value cannot fail: removed
+var t := log(5)                 // unused, but the call prints 5: becomes the statement log(5)
+var u := 1 + log(6)             // unused, but cannot be simplified: kept (only a warning)
+var used := 10, unused := 20    // only 'unused' is removed
+var w := 1                      // unused but assigned later: kept (only a warning)
+w := 2
+print used

@@ -1,0 +1,25 @@
+// Optimization: if / while with a constant condition
+
+if 1 < 2 then                   // -> only the 'then' part stays
+    print "always"
+else
+    print "never"
+end
+
+if 2 + 2 = 5 => print "never"   // -> removed
+
+if true then
+    var x := 1                  // declares a variable: the 'if' is kept to keep its scope
+    print x
+end
+
+while false loop                // -> removed
+    print "never"
+end
+
+var i := 0
+while true loop                 // -> loop ... end
+    i := i + 1
+    if i = 3 => exit
+end
+print i

@@ -1,0 +1,11 @@
+// Error: 'return' outside of a function
+
+var x := 5
+return x                        // error: 'return' is used outside of a function
+
+var f := func(a) is            // warning: unreachable code (it is after 'return')
+    loop
+        return a                // ok: inside a function, even inside a loop
+    end
+end
+print f(1)

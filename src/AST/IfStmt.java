@@ -7,7 +7,7 @@ import java.util.List;
  * {@code IfStmt(Expr cond, List<Stmt> thenBody, List<Stmt> elseBody)}.
  * {@code elseBody} is {@code null} when there is no {@code else} part.
  */
-public class IfStmt extends AbstractNode implements Stmt {
+public final class IfStmt extends AbstractNode implements Stmt {
 
     private final Expr cond;
     private final List<Stmt> thenBody;

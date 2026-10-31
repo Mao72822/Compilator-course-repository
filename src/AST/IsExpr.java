@@ -3,7 +3,7 @@ package AST;
 /**
  * A type test: {@code Primary IS TypeIndicator}.
  */
-public class IsExpr extends AbstractNode implements Expr {
+public final class IsExpr extends AbstractNode implements Expr {
 
     private final Expr operand;
     private final TypeKind type;

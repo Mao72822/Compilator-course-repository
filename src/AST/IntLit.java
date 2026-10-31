@@ -3,7 +3,7 @@ package AST;
 /**
  * An integer literal.
  */
-public class IntLit extends AbstractNode implements Expr {
+public final class IntLit extends AbstractNode implements Expr {
 
     private final long value;
 

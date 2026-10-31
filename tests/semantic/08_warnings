@@ -1,0 +1,18 @@
+// Warnings: the program still runs
+
+var unused := 42                // warning: variable 'unused' is declared but never used
+
+var onlyWritten := 1            // warning: declared but never used (it is only assigned)
+onlyWritten := 2
+
+var f := func(x) is
+    return x * 2
+    print "never printed"       // warning: unreachable code
+end
+
+var i := 0
+loop
+    exit
+    i := i + 1                  // warning: unreachable code
+end
+print f(i)

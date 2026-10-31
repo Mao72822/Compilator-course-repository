@@ -4,7 +4,7 @@ package AST;
  * A single tuple element. {@code name} is {@code null} for unnamed elements
  * (plain expression).
  */
-public class TupleElem extends AbstractNode {
+public final class TupleElem extends AbstractNode {
 
     private final String name;
     private final Expr value;

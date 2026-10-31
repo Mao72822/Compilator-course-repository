@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Function call: {@code callee( args... )}.
  */
-public class CallExpr extends AbstractNode implements Expr {
+public final class CallExpr extends AbstractNode implements Expr {
 
     private final Expr callee;
     private final List<Expr> args;

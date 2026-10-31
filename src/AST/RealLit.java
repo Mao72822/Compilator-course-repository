@@ -3,7 +3,7 @@ package AST;
 /**
  * A real (floating-point) literal.
  */
-public class RealLit extends AbstractNode implements Expr {
+public final class RealLit extends AbstractNode implements Expr {
 
     private final double value;
 
