@@ -1,0 +1,4 @@
+// Runtime error: a tuple element that does not exist
+
+var t := {a := 1}
+print t.b                       // runtime error [line 4 symbol 8] tuple has no element 'b'

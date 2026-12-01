@@ -1,0 +1,4 @@
+// Runtime error: division by zero
+
+var zero := 5 - 5
+print 10 / zero                 // runtime error [line 4 symbol 7] division by zero

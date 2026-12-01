@@ -1,5 +1,7 @@
 import AST.AstPrinter;
 import AST.Program;
+import Interpreter.Interpreter;
+import Interpreter.RuntimeError;
 import Lexer.Lexer;
 import Lexer.Token;
 import SemanticAnalyzer.Message;
@@ -9,14 +11,30 @@ import SyntaxAnalyzer.SyntaxAnalyzer;
 import SyntaxAnalyzer.SyntaxException;
 
 static final boolean PRINT_TOKENS = false;
+static final boolean PRINT_AST = true;
 
-void main() throws IOException {
+// Without arguments runs all tests. With arguments runs only the given files
+
+static final List<String> TESTS = List.of("tests/interpreter/03_functions",
+        "tests/interpreter/04_arrays", "tests/interpreter/06_error_operation");
+
+void main(String[] args) throws IOException {
+    List<String> chosen = args.length > 0 ? List.of(args) : TESTS;
     List<Path> files = new ArrayList<>();
-    for (int i = 1; i < 20; i++) {
-        files.add(Path.of("tests/" + i));
-    }
-    try (Stream<Path> semanticTests = Files.list(Path.of("tests/semantic"))) {
-        semanticTests.sorted().forEach(files::add);
+    if (!chosen.isEmpty()) {
+        for (String test : chosen) {
+            files.add(Path.of(test));
+        }
+    } else {
+        for (int i = 1; i < 20; i++) {
+            files.add(Path.of("tests/" + i));
+        }
+        try (Stream<Path> semanticTests = Files.list(Path.of("tests/semantic"))) {
+            semanticTests.sorted().forEach(files::add);
+        }
+        try (Stream<Path> interpreterTests = Files.list(Path.of("tests/interpreter"))) {
+            interpreterTests.sorted().forEach(files::add);
+        }
     }
 
     for (Path file : files) {
@@ -24,7 +42,6 @@ void main() throws IOException {
     }
 }
 
-/** Lexer -> parser -> semantic checker -> optimizer for one source file. */
 void run(Path file) throws IOException {
     IO.println();
     IO.println("==================== " + file + " ====================");
@@ -46,8 +63,10 @@ void run(Path file) throws IOException {
     }
 
     String tree = AstPrinter.print(program);
-    IO.println("AST:");
-    IO.print(tree);
+    if (PRINT_AST) {
+        IO.println("AST:");
+        IO.print(tree);
+    }
 
     SemanticChecker checker = new SemanticChecker();
     checker.check(program);
@@ -58,16 +77,25 @@ void run(Path file) throws IOException {
         }
     }
     if (checker.hasErrors()) {
-        IO.println("The program has semantic errors and is not optimized.");
+        IO.println("The program has semantic errors and is not run.");
         return;
     }
 
     Program optimized = new Optimizer(checker.getUnusedVariables()).optimize(program);
-    String optimizedTree = AstPrinter.print(optimized);
-    if (optimizedTree.equals(tree)) {
-        IO.println("Optimizer: nothing to change.");
-    } else {
-        IO.println("Optimized AST:");
-        IO.print(optimizedTree);
+    if (PRINT_AST) {
+        String optimizedTree = AstPrinter.print(optimized);
+        if (optimizedTree.equals(tree)) {
+            IO.println("Optimizer: nothing to change.");
+        } else {
+            IO.println("Optimized AST:");
+            IO.print(optimizedTree);
+        }
+    }
+
+    IO.println("Output:");
+    try {
+        new Interpreter().run(optimized);
+    } catch (RuntimeError e) {
+        IO.println(e.getMessage());
     }
 }

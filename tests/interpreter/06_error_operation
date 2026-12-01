@@ -1,0 +1,7 @@
+// Runtime error: the types are known only while the program runs
+
+var x := 1
+var s := "a"
+print "before"                  // before
+print x + s                     // runtime error [line 6 symbol 7] operator '+' cannot be applied to int and string
+print "after"                   // not printed

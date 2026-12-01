@@ -1,0 +1,6 @@
+// Runtime error: a condition must be bool
+
+var n := 1
+if n then                       // runtime error [line 4 symbol 4] condition of 'if' must be bool, found int
+    print "never"
+end
