@@ -2,6 +2,7 @@ package Lexer;
 
 import java.util.*;
 
+/** Scans Project D source text, preserving line breaks as tokens and skipping comments. */
 public class Lexer {
 
     private final String input;
@@ -42,6 +43,11 @@ public class Lexer {
         this.input = input;
     }
 
+    /**
+     * Consumes the remaining input from the current scanner position.
+     * @return the tokens in source order, followed by {@link Token.Type#EOF}
+     * @throws RuntimeException if the input contains an unexpected character or an unterminated string
+     */
     public List<Token> tokenize() {
         List<Token> tokens = new ArrayList<>();
 

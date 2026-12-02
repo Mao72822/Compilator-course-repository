@@ -1,8 +1,6 @@
 package AST;
 
-/**
- * Tuple access by numeric index: {@code target . 2}.
- */
+/** Accesses a tuple element using a one-based numeric position. */
 public final class TupleIndex extends AbstractNode implements Expr {
 
     private final Expr target;

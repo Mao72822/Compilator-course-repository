@@ -3,11 +3,15 @@ package SemanticAnalyzer;
 import AST.Node;
 
 /**
- * An error or a warning found by the semantic checker.
- * Errors stop the program from running, warnings do not.
+ * A semantic diagnostic with a severity and source position.
+ * @param severity the diagnostic severity
+ * @param line the one-based source line
+ * @param column the one-based source column
+ * @param text the diagnostic description
  */
 public record Message(Severity severity, int line, int column, String text) {
 
+    /** Severity levels reported by the semantic checker. */
     public enum Severity {
         ERROR,
         WARNING

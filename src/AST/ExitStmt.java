@@ -1,8 +1,6 @@
 package AST;
 
-/**
- * {@code Exit : EXIT}. Only allowed inside a loop (checked elsewhere).
- */
+/** Exits the innermost loop. Valid only inside a loop. */
 public final class ExitStmt extends AbstractNode implements Stmt {
 
     public ExitStmt(int line, int column) {

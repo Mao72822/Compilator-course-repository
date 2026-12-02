@@ -2,11 +2,7 @@ package AST;
 
 import java.util.List;
 
-/**
- * Both {@code If} and {@code IfShort} are represented by this class.
- * {@code IfStmt(Expr cond, List<Stmt> thenBody, List<Stmt> elseBody)}.
- * {@code elseBody} is {@code null} when there is no {@code else} part.
- */
+/** Represents both conditional forms. The else body is {@code null} when omitted. */
 public final class IfStmt extends AbstractNode implements Stmt {
 
     private final Expr cond;

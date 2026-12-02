@@ -8,6 +8,7 @@ import AST.Node;
  */
 public final class Symbol {
 
+    /** Categories of declarations tracked by the semantic checker. */
     public enum Kind {
         VARIABLE,
         PARAMETER,

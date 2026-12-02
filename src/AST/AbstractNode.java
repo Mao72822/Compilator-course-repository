@@ -4,7 +4,7 @@ package AST;
  * Abstract base implementation of {@link Node} that stores the source position.
  * <p>
  * Every concrete AST node extends this and calls {@code super(line, column)}
- * with the position of its first token.
+ * with its associated source position.
  */
 public abstract class AbstractNode implements Node {
 

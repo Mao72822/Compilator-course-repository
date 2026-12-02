@@ -1,10 +1,6 @@
 package AST;
 
-/**
- * One variable in a declaration.
- * {@code VariableDef : IDENTIFIER [ ASSIGN Expression ]}.
- * {@code init} is {@code null} when no initializer was given.
- */
+/** One variable in a declaration. Its initializer is {@code null} when omitted. */
 public final class VarDef extends AbstractNode {
 
     private final String name;

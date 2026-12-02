@@ -1,7 +1,7 @@
 package AST;
 
 /**
- * A string literal. The quoted quotes are stripped by the lexer.
+ * A string literal. The lexer strips the surrounding quotation marks.
  */
 public final class StringLit extends AbstractNode implements Expr {
 

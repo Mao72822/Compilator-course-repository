@@ -12,6 +12,11 @@ public final class StaticType {
     private StaticType() {
     }
 
+    /**
+     * Infers an expression's result type from its syntax and operand types.
+     * @param expr the expression to inspect
+     * @return the inferred type, or {@code null} if it cannot be inferred or the operation is invalid
+     */
     public static TypeKind of(Expr expr) {
         return switch (expr) {
             case IntLit e -> TypeKind.INT;

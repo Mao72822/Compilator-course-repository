@@ -1,9 +1,6 @@
 package AST;
 
-/**
- * A single tuple element. {@code name} is {@code null} for unnamed elements
- * (plain expression).
- */
+/** A tuple element whose name is {@code null} for a positional element without a name. */
 public final class TupleElem extends AbstractNode {
 
     private final String name;

@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Root of the program: {@code Program : Block EOF}.
- * Holds an immutable list of top-level statements.
+ * Holds the top-level statements in execution order.
  */
 public final class Program extends AbstractNode {
 

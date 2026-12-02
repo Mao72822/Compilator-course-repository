@@ -1,7 +1,9 @@
 package Lexer;
 
+/** A lexical token with a kind, text value, and one-based source position. */
 public class Token {
 
+    /** Kinds of lexical tokens recognized by {@link Lexer}. */
     public enum Type {
         // Keywords
         VAR,
@@ -80,6 +82,7 @@ public class Token {
         return type;
     }
 
+    /** {@return the token text, with delimiters removed for strings} */
     public String getValue() {
         return value;
     }

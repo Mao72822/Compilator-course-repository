@@ -1,8 +1,6 @@
 package AST;
 
-/**
- * Index access: {@code target[ index ]}.
- */
+/** Accesses an array using a one-based index expression. */
 public final class IndexExpr extends AbstractNode implements Expr {
 
     private final Expr target;

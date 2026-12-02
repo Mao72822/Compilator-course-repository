@@ -3,11 +3,9 @@ package AST;
 import java.util.List;
 
 /**
- * A {@code ForLoop} with a header.
- * {@code ForStmt(String varName, Expr start, Expr end, List<Stmt> body)}.
- * {@code varName} may be {@code null} (no loop variable).
- * {@code end == null} means "iterate over the array/tuple {@code start}",
- * otherwise it is a range {@code start..end}.
+ * A loop over an inclusive range or over an array or tuple.
+ * When {@code end} is {@code null}, {@code start} is the collection expression.
+ * The loop variable may be omitted.
  */
 public final class ForStmt extends AbstractNode implements Stmt {
 

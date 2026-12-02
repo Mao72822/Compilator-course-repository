@@ -1,9 +1,6 @@
 package AST;
 
-/**
- * {@code Return : RETURN [ Expression ]}.
- * {@code value} is {@code null} when no expression follows ({@code return}).
- */
+/** A function return whose value expression is {@code null} for a bare {@code return}. */
 public final class ReturnStmt extends AbstractNode implements Stmt {
 
     private final Expr value;

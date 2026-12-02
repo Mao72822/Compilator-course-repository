@@ -1,10 +1,6 @@
 package AST;
 
-/**
- * Binary operation. The parser collapses the precedence levels
- * {@code Expression}, {@code Relation}, {@code Factor} and {@code Term}
- * into this single node.
- */
+/** Represents a binary operation at any precedence level. */
 public final class BinaryExpr extends AbstractNode implements Expr {
 
     private final BinaryOp op;

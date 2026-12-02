@@ -1,8 +1,6 @@
 package AST;
 
-/**
- * Result of a {@code is} type test (grammar.md section 6.2).
- */
+/** The types available in Project D and accepted by the {@code is} operator. */
 public enum TypeKind {
     INT,
     REAL,

@@ -27,6 +27,10 @@ public class SemanticChecker {
     private int loopDepth = 0;
     private boolean insideFunction = false;
 
+    /**
+     * Checks a program and sorts diagnostics by source position. Use a fresh checker for each program.
+     * @param program the program to analyze
+     */
     public void check(Program program) {
         enterScope();
         checkStatements(program.getStatements());
@@ -34,6 +38,7 @@ public class SemanticChecker {
         messages.sort(Comparator.comparingInt(Message::line).thenComparingInt(Message::column));
     }
 
+    /** {@return the live list of diagnostics} */
     public List<Message> getMessages() {
         return messages;
     }
@@ -42,7 +47,10 @@ public class SemanticChecker {
         return messages.stream().anyMatch(Message::isError);
     }
 
-    /** Variables that are declared but never read nor assigned after the declaration. */
+    /**
+     * Returns declarations with no reads or assignments after initialization.
+     * @return the live set of unused declarations, compared by node identity
+     */
     public Set<VarDef> getUnusedVariables() {
         return unusedVariables;
     }
@@ -86,7 +94,6 @@ public class SemanticChecker {
     // Statements
     // ------------------------------------------------------------------
 
-    /** Checks a block that opens a new scope (then/else part, loop body). */
     private void checkBlock(List<Stmt> statements) {
         enterScope();
         checkStatements(statements);

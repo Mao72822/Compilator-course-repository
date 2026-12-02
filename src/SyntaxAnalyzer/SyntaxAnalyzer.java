@@ -7,13 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Recursive-descent parser that turns the token stream from {@code Lexer}
- * into an {@link AST.Program}, following Project D ({@code docs/grammar.md}).
- *
- * <p>Every {@code parseXxx()} method below corresponds to a grammar rule,
- * and each produces the AST class listed in section 6 of the doc.
- */
+/** Recursive-descent parser for the Project D grammar in {@code docs/grammar.md}. */
 public class SyntaxAnalyzer {
 
     private final List<Token> tokens;
@@ -35,11 +29,19 @@ public class SyntaxAnalyzer {
             Token.Type.IDENTIFIER
     );
 
+    /**
+     * Creates a parser positioned at the first token.
+     * @param tokens the tokens in source order, terminated by {@link Token.Type#EOF}
+     */
     public SyntaxAnalyzer(List<Token> tokens) {
         this.tokens = tokens;
     }
 
-    /** Program : Block EOF */
+    /**
+     * Parses a complete Project D program.
+     * @return the root of the syntax tree
+     * @throws SyntaxException if the tokens do not match the grammar
+     */
     public Program parse() {
         List<Stmt> statements = parseBlock(Set.of(Token.Type.EOF));
         expect(Token.Type.EOF, "expected end of file");
@@ -50,10 +52,7 @@ public class SyntaxAnalyzer {
     // 3.1 Program and blocks
     // ------------------------------------------------------------------
 
-    /**
-     * Block : { Separator } { Statement { Separator } }
-     * Reads statements until it sees one of {@code terminators}.
-     */
+    /* Reads statements until the next token is a block terminator. */
     private List<Stmt> parseBlock(Set<Token.Type> terminators) {
         List<Stmt> stmts = new ArrayList<>();
         skipSeparators();
@@ -68,7 +67,7 @@ public class SyntaxAnalyzer {
         return stmts;
     }
 
-    /** LineBody : Statement { SEMICOLON Statement } [ SEMICOLON ] (one line) */
+    /* Parses a single line of statements separated by semicolons. */
     private List<Stmt> parseLineBody() {
         List<Stmt> stmts = new ArrayList<>();
         stmts.add(parseStatement());
@@ -127,7 +126,6 @@ public class SyntaxAnalyzer {
         };
     }
 
-    /** Declaration : VAR VariableDef { COMMA VariableDef } */
     private VarDecl parseDeclaration() {
         Token varTok = expect(Token.Type.VAR, "expected 'var'");
         List<VarDef> defs = new ArrayList<>();
@@ -138,7 +136,6 @@ public class SyntaxAnalyzer {
         return new VarDecl(defs, varTok.getLine(), varTok.getColumn());
     }
 
-    /** VariableDef : IDENTIFIER [ ASSIGN Expression ] */
     private VarDef parseVarDef() {
         Token nameTok = expect(Token.Type.IDENTIFIER, "expected a variable name after 'var'");
         Expr init = null;
@@ -149,7 +146,6 @@ public class SyntaxAnalyzer {
                 nameTok.getLine(), nameTok.getColumn());
     }
 
-    /** If | IfShort */
     private Stmt parseIf() {
         Token ifTok = expect(Token.Type.IF, "expected 'if'");
         Expr cond = parseExpression();
@@ -164,7 +160,6 @@ public class SyntaxAnalyzer {
         throw error(peek(), "after the if condition, expected 'then' (full if) or '=>' (short if)");
     }
 
-    /** If : IF Expression THEN Block [ ELSE Block ] END */
     private IfStmt parseFullIf(Expr cond, Token ifTok) {
         List<Stmt> thenBody = parseBlock(Set.of(Token.Type.ELSE, Token.Type.END));
         List<Stmt> elseBody = null;
@@ -176,7 +171,6 @@ public class SyntaxAnalyzer {
                 ifTok.getLine(), ifTok.getColumn());
     }
 
-    /** WhileLoop : WHILE Expression LoopBody */
     private WhileStmt parseWhile() {
         Token whileTok = expect(Token.Type.WHILE, "expected 'while'");
         Expr cond = parseExpression();
@@ -184,7 +178,6 @@ public class SyntaxAnalyzer {
         return new WhileStmt(cond, body, whileTok.getLine(), whileTok.getColumn());
     }
 
-    /** ForLoop with header : ForHeader LoopBody */
     private ForStmt parseFor() {
         Token forTok = expect(Token.Type.FOR, "expected 'for'");
         String varName = null;
@@ -202,12 +195,10 @@ public class SyntaxAnalyzer {
                 forTok.getLine(), forTok.getColumn());
     }
 
-    /** ForLoop without header : LoopBody (infinite loop) */
     private LoopStmt parseLoop() {
         return new LoopStmt(parseLoopBody(), peek().getLine(), peek().getColumn());
     }
 
-    /** LoopBody : LOOP Block END */
     private List<Stmt> parseLoopBody() {
         expect(Token.Type.LOOP, "expected 'loop'");
         List<Stmt> body = parseBlock(Set.of(Token.Type.END));
@@ -215,13 +206,11 @@ public class SyntaxAnalyzer {
         return body;
     }
 
-    /** Exit : EXIT */
     private ExitStmt parseExit() {
         Token exitTok = expect(Token.Type.EXIT, "expected 'exit'");
         return new ExitStmt(exitTok.getLine(), exitTok.getColumn());
     }
 
-    /** Return : RETURN [ Expression ] */
     private ReturnStmt parseReturn() {
         Token returnTok = expect(Token.Type.RETURN, "expected 'return'");
         Expr value = null;
@@ -231,7 +220,6 @@ public class SyntaxAnalyzer {
         return new ReturnStmt(value, returnTok.getLine(), returnTok.getColumn());
     }
 
-    /** Print : PRINT Expression { COMMA Expression } */
     private PrintStmt parsePrint() {
         Token printTok = expect(Token.Type.PRINT, "expected 'print'");
         List<Expr> values = new ArrayList<>();
@@ -242,7 +230,6 @@ public class SyntaxAnalyzer {
         return new PrintStmt(values, printTok.getLine(), printTok.getColumn());
     }
 
-    /** Statement starting with an IDENTIFIER (Assignment or CallStatement) */
     private Stmt parseIdentifierStmt() {
         Expr reference = parseReference();
         if (match(Token.Type.ASSIGN)) {
@@ -266,7 +253,6 @@ public class SyntaxAnalyzer {
     // 3.3 Expressions
     // ------------------------------------------------------------------
 
-    /** Expression : Relation { ( OR | AND | XOR ) Relation } */
     private Expr parseExpression() {
         Expr expr = parseRelation();
         while (check(Token.Type.OR) || check(Token.Type.AND) || check(Token.Type.XOR)) {
@@ -281,7 +267,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Relation : Factor [ ( comparison ) Factor ] */
     private Expr parseRelation() {
         Expr expr = parseFactor();
         if (isComparison(peek().getType())) {
@@ -299,7 +284,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Factor : Term { ( PLUS | MINUS ) Term } */
     private Expr parseFactor() {
         Expr expr = parseTerm();
         while (check(Token.Type.PLUS) || check(Token.Type.MINUS)) {
@@ -310,7 +294,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Term : Unary { ( MULTIPLY | DIVIDE ) Unary } */
     private Expr parseTerm() {
         Expr expr = parseUnary();
         while (check(Token.Type.MULTIPLY) || check(Token.Type.DIVIDE)) {
@@ -321,7 +304,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Unary : [ PLUS | MINUS | NOT ] TypeTest */
     private Expr parseUnary() {
         if (check(Token.Type.PLUS) || check(Token.Type.MINUS) || check(Token.Type.NOT)) {
             Token opTok = advance();
@@ -336,7 +318,6 @@ public class SyntaxAnalyzer {
         return parseTypeTest();
     }
 
-    /** TypeTest : Primary [ IS TypeIndicator ] */
     private Expr parseTypeTest() {
         Expr expr = parsePrimary();
         if (match(Token.Type.IS)) {
@@ -346,7 +327,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Primary : Literal | FunctionLiteral | LPAREN Expression RPAREN | Reference */
     private Expr parsePrimary() {
         Token.Type type = peek().getType();
         if (isLiteralStart(type)) {
@@ -367,7 +347,6 @@ public class SyntaxAnalyzer {
         throw error(peek(), "expected an expression");
     }
 
-    /** TypeIndicator : int | real | bool | string | none | func | [ ] | { } */
     private TypeKind parseTypeIndicator() {
         if (check(Token.Type.IDENTIFIER)) {
             return switch (advance().getValue()) {
@@ -397,7 +376,6 @@ public class SyntaxAnalyzer {
     // 3.4 References
     // ------------------------------------------------------------------
 
-    /** Reference : IDENTIFIER { Accessor } */
     private Expr parseReference() {
         Token nameTok = expect(Token.Type.IDENTIFIER, "expected identifier");
         Expr expr = new Ident(nameTok.getValue(), nameTok.getLine(), nameTok.getColumn());
@@ -416,7 +394,6 @@ public class SyntaxAnalyzer {
         return expr;
     }
 
-    /** Accessor : LBRACKET Expression RBRACKET */
     private IndexExpr parseIndex(Expr target) {
         Token lbracket = expect(Token.Type.LBRACKET, "expected '['");
         skipNewlines();
@@ -426,7 +403,6 @@ public class SyntaxAnalyzer {
         return new IndexExpr(target, index, lbracket.getLine(), lbracket.getColumn());
     }
 
-    /** Accessor : LPAREN [ Expression { COMMA Expression } ] RPAREN */
     private CallExpr parseCall(Expr callee) {
         Token lparen = expect(Token.Type.LPAREN, "expected '('");
         skipNewlines();
@@ -443,7 +419,6 @@ public class SyntaxAnalyzer {
         return new CallExpr(callee, args, lparen.getLine(), lparen.getColumn());
     }
 
-    /** Accessor : DOT IDENTIFIER | DOT INTEGER */
     private Expr parseDotAccess(Expr target) {
         Token dot = advance(); // '.'
         Token next = advance();
@@ -461,7 +436,6 @@ public class SyntaxAnalyzer {
     // 3.5 Literals and functions
     // ------------------------------------------------------------------
 
-    /** Literal : INTEGER | REAL | STRING | TRUE | FALSE | NONE | Array | Tuple */
     private Expr parseLiteral() {
         Token token = peek();
         return switch (token.getType()) {
@@ -497,7 +471,6 @@ public class SyntaxAnalyzer {
         };
     }
 
-    /** Array : LBRACKET [ Expression { COMMA Expression } ] RBRACKET */
     private ArrayLit parseArray() {
         Token lbracket = expect(Token.Type.LBRACKET, "expected '['");
         skipNewlines();
@@ -514,7 +487,6 @@ public class SyntaxAnalyzer {
         return new ArrayLit(elements, lbracket.getLine(), lbracket.getColumn());
     }
 
-    /** Tuple : LBRACE [ TupleElement { COMMA TupleElement } ] RBRACE */
     private TupleLit parseTuple() {
         Token lbrace = expect(Token.Type.LBRACE, "expected '{'");
         skipNewlines();
@@ -531,7 +503,6 @@ public class SyntaxAnalyzer {
         return new TupleLit(elements, lbrace.getLine(), lbrace.getColumn());
     }
 
-    /** TupleElement : [ IDENTIFIER ASSIGN ] Expression */
     private TupleElem parseTupleElement() {
         if (check(Token.Type.IDENTIFIER) && checkNext(Token.Type.ASSIGN)) {
             Token nameTok = advance();
@@ -544,7 +515,6 @@ public class SyntaxAnalyzer {
         return new TupleElem(null, value, value.getLine(), value.getColumn());
     }
 
-    /** FunctionLiteral : FUNC [ LPAREN [ IDENTIFIER { COMMA IDENTIFIER } ] RPAREN ] FunBody */
     private FuncLit parseFuncLiteral() {
         Token funcTok = expect(Token.Type.FUNC, "expected 'func'");
         List<String> params = new ArrayList<>();
@@ -564,7 +534,6 @@ public class SyntaxAnalyzer {
         return new FuncLit(params, body, funcTok.getLine(), funcTok.getColumn());
     }
 
-    /** FunBody : IS Block END | ARROW Expression */
     private List<Stmt> parseFunBody() {
         if (match(Token.Type.IS)) {
             List<Stmt> body = parseBlock(Set.of(Token.Type.END));
@@ -609,7 +578,7 @@ public class SyntaxAnalyzer {
                 || type == Token.Type.EOF;
     }
 
-    /** Skip NEWLINE tokens (but not SEMICOLON) inside brackets. */
+    /* Skips newline tokens inside brackets. Semicolons remain significant. */
     private void skipNewlines() {
         while (check(Token.Type.NEWLINE)) {
             advance();
@@ -669,7 +638,6 @@ public class SyntaxAnalyzer {
         );
     }
 
-    /** Human-readable form of a token, e.g. ';' or a name like max_sum. */
     private String tokenString(Token token) {
         String value = token.getValue();
         if (token.getType() == Token.Type.EOF) {

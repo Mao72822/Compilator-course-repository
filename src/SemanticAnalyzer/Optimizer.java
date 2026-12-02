@@ -6,25 +6,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Simplifies a correct AST (docs/semantics.md, section 6):
- * <ol>
- *     <li>constant folding: {@code 2 * 3 + 1} becomes {@code 7};</li>
- *     <li>constant conditions: {@code if true}, {@code while false}, {@code while true};</li>
- *     <li>dead code: statements after {@code return} / {@code exit} are removed;</li>
- *     <li>unused variables are removed (only when this cannot change the program output).</li>
- * </ol>
- * The AST is immutable, so the optimizer does not change the given tree:
- * it builds and returns a new one. Run it only when the checker found no errors.
- */
+/** Folds constants, simplifies control flow, and eliminates dead code and unused declarations when safe. */
 public class Optimizer {
 
     private final Set<VarDef> unusedVariables;
 
+    /**
+     * Creates an optimizer configured with the results of semantic analysis.
+     * @param unusedVariables the unused declaration nodes reported by {@link SemanticChecker#getUnusedVariables()}
+     */
     public Optimizer(Set<VarDef> unusedVariables) {
         this.unusedVariables = unusedVariables;
     }
 
+    /**
+     * Builds an optimized tree from a program that passed semantic analysis.
+     * @param program the semantically checked program
+     * @return the optimized program
+     */
     public Program optimize(Program program) {
         return new Program(optimizeBlock(program.getStatements()), program.getLine(), program.getColumn());
     }
@@ -48,7 +47,7 @@ public class Optimizer {
         return statement instanceof ReturnStmt || statement instanceof ExitStmt;
     }
 
-    /** Returns the optimized statement. The list can be empty (statement removed) or longer than one. */
+    /* Returns the optimized statement. The list can be empty (statement removed) or longer than one. */
     private List<Stmt> optimizeStatement(Stmt stmt) {
         return switch (stmt) {
             case VarDecl d -> optimizeVarDecl(d);
@@ -135,7 +134,7 @@ public class Optimizer {
         }
     }
 
-    /** An expression is pure if computing it can neither fail nor have side effects. */
+    /* An expression is pure if computing it can neither fail nor have side effects. */
     private static boolean isPure(Expr expr) {
         return switch (expr) {
             case IntLit e -> true;
@@ -226,7 +225,6 @@ public class Optimizer {
         return new UnaryExpr(e.getOp(), operand, e.getLine(), e.getColumn());
     }
 
-    /** The value of a literal (Long, Double, String, Boolean), or null if the expression is not a literal. */
     private static Object constantValue(Expr expr) {
         return switch (expr) {
             case IntLit e -> e.getValue();

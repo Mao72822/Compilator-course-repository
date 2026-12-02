@@ -1,9 +1,6 @@
 package AST;
 
-/**
- * Assignment statement: {@code Reference := Expression}.
- * The target must not end with a call (checked elsewhere).
- */
+/** An assignment whose target must be a writable reference. */
 public final class Assign extends AbstractNode implements Stmt {
 
     private final Expr target;

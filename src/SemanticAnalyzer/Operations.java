@@ -4,16 +4,7 @@ import AST.BinaryOp;
 import AST.TypeKind;
 import AST.UnaryOp;
 
-/**
- * The rules of the Project D operators (docs/semantics.md, section 4).
- * <p>
- * The semantic checker uses the type rules, the optimizer uses the value rules
- * for constant folding. The interpreter should use the same class, so that
- * folded and interpreted code always give the same result.
- * <p>
- * Values are plain Java objects: {@code Long} (int), {@code Double} (real),
- * {@code String} and {@code Boolean}. Arrays and tuples are not handled here.
- */
+/** Operator type rules for semantic analysis and scalar evaluation shared by the optimizer and interpreter. */
 public final class Operations {
 
     private Operations() {
@@ -23,7 +14,13 @@ public final class Operations {
     // Type rules
     // ------------------------------------------------------------------
 
-    /** Result type of {@code left op right}, or null if the operation is not allowed. */
+    /**
+     * Computes the result type from the operand types.
+     * @param op the binary operator
+     * @param left the left operand type
+     * @param right the right operand type
+     * @return the result type, or {@code null} for an invalid operand combination
+     */
     public static TypeKind binaryType(BinaryOp op, TypeKind left, TypeKind right) {
         boolean numbers = isNumber(left) && isNumber(right);
         return switch (op) {
@@ -42,7 +39,12 @@ public final class Operations {
         };
     }
 
-    /** Result type of {@code op operand}, or null if the operation is not allowed. */
+    /**
+     * Computes the result type from the operand types.
+     * @param op the unary operator
+     * @param operand the operand type
+     * @return the result type, or {@code null} for an invalid operand type
+     */
     public static TypeKind unaryType(UnaryOp op, TypeKind operand) {
         return switch (op) {
             case PLUS, MINUS -> isNumber(operand) ? operand : null;
@@ -50,7 +52,6 @@ public final class Operations {
         };
     }
 
-    /** True for operators whose result is always bool (if the operation succeeds). */
     public static boolean returnsBool(BinaryOp op) {
         return switch (op) {
             case ADD, SUB, MUL, DIV -> false;
@@ -62,6 +63,15 @@ public final class Operations {
     // Value rules
     // ------------------------------------------------------------------
 
+    /**
+     * Evaluates a binary operator on already evaluated simple values.
+     * @param op the binary operator
+     * @param left the left operand value
+     * @param right the right operand value
+     * @return the computed value
+     * @throws OperationException if the operation is invalid or divides by zero
+     * @throws IllegalArgumentException if an operand is outside the supported simple value types
+     */
     public static Object binary(BinaryOp op, Object left, Object right) {
         TypeKind leftType = typeOf(left);
         TypeKind rightType = typeOf(right);
@@ -109,6 +119,14 @@ public final class Operations {
         };
     }
 
+    /**
+     * Evaluates a unary operator on already evaluated simple values.
+     * @param op the unary operator
+     * @param operand the operand value
+     * @return the computed value
+     * @throws OperationException if the operation is invalid
+     * @throws IllegalArgumentException if an operand is outside the supported simple value types
+     */
     public static Object unary(UnaryOp op, Object operand) {
         TypeKind type = typeOf(operand);
         if (unaryType(op, type) == null) {

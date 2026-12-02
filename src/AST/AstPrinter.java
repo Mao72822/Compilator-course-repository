@@ -2,17 +2,7 @@ package AST;
 
 import java.util.List;
 
-/**
- * Turns an AST into an indented text tree, e.g.
- * <pre>
- * Program
- *     VarDecl
- *         VarDef x
- *             BinaryExpr ADD
- *                 Int 1
- *                 Int 2
- * </pre>
- */
+/** Renders a program as an indented text tree for diagnostics. */
 public final class AstPrinter {
 
     private final StringBuilder out = new StringBuilder();
