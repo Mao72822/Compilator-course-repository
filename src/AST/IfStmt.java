@@ -13,6 +13,14 @@ public final class IfStmt extends AbstractNode implements Stmt {
     private final List<Stmt> thenBody;
     private final List<Stmt> elseBody;
 
+    /**
+     * Creates a conditional statement.
+     * @param cond the condition expression
+     * @param thenBody the statements for a true condition
+     * @param elseBody the statements for a false condition, or {@code null} if omitted
+     * @param line the one-based source line
+     * @param column the one-based source column
+     */
     public IfStmt(Expr cond, List<Stmt> thenBody, List<Stmt> elseBody, int line, int column) {
         super(line, column);
         this.cond = cond;
@@ -20,14 +28,17 @@ public final class IfStmt extends AbstractNode implements Stmt {
         this.elseBody = elseBody;
     }
 
+    /** {@return the condition expression} */
     public Expr getCond() {
         return cond;
     }
 
+    /** {@return the statements for a true condition} */
     public List<Stmt> getThenBody() {
         return thenBody;
     }
 
+    /** {@return the statements for a false condition, or {@code null} if omitted} */
     public List<Stmt> getElseBody() {
         return elseBody;
     }

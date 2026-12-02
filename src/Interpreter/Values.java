@@ -6,11 +6,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/** Classifies, compares, and formats the objects used as Project D runtime values. */
 public final class Values {
 
     private Values() {
     }
 
+    /**
+     * Identifies the D type of a runtime value.
+     * @param value the runtime value
+     * @return the corresponding D type
+     * @throws IllegalArgumentException if the object is outside the supported runtime value types
+     */
     public static TypeKind typeOf(Object value) {
         return switch (value) {
             case Long v -> TypeKind.INT;
@@ -25,15 +32,31 @@ public final class Values {
         };
     }
 
+    /**
+     * Formats a runtime value's type for display.
+     * @param value the runtime value
+     * @return the lowercase type name
+     */
     public static String typeName(Object value) {
         return typeOf(value).name().toLowerCase();
     }
 
+    /**
+     * Checks whether the value uses a representation supported by {@link SemanticAnalyzer.Operations}.
+     * @param value the object to inspect
+     * @return whether the object is a {@link Long}, {@link Double}, {@link String}, or {@link Boolean}
+     */
     public static boolean isSimple(Object value) {
         return value instanceof Long || value instanceof Double
                 || value instanceof String || value instanceof Boolean;
     }
 
+    /**
+     * Compares values recursively, including array indices and tuple element names. Numeric values are compared as doubles.
+     * @param left the left runtime value
+     * @param right the right runtime value
+     * @return whether the values compare equal
+     */
     public static boolean equal(Object left, Object right) {
         if (left instanceof Number l && right instanceof Number r) {
             return l.doubleValue() == r.doubleValue();
@@ -79,6 +102,11 @@ public final class Values {
 
     // Printing
     
+    /**
+     * Formats a value for the print statement. Strings inside arrays and tuples retain quotation marks in the output.
+     * @param value the value to display
+     * @return the formatted value
+     */
     public static String format(Object value) {
         return value instanceof String s ? s : toText(value);
     }

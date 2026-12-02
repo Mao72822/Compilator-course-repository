@@ -14,16 +14,25 @@ public final class FuncLit extends AbstractNode implements Expr {
     private final List<String> params;
     private final List<Stmt> body;
 
+    /**
+     * Creates a function literal.
+     * @param params the parameter names in declaration order
+     * @param body the function body statements
+     * @param line the one-based source line
+     * @param column the one-based source column
+     */
     public FuncLit(List<String> params, List<Stmt> body, int line, int column) {
         super(line, column);
         this.params = params;
         this.body = body;
     }
 
+    /** {@return the parameter names in declaration order} */
     public List<String> getParams() {
         return params;
     }
 
+    /** {@return the function body statements} */
     public List<Stmt> getBody() {
         return body;
     }

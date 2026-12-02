@@ -7,10 +7,16 @@ import SemanticAnalyzer.Operations;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Executes Project D syntax trees using lexical scopes. */
 public class Interpreter {
 
     private Environment environment = new Environment(null);
 
+    /**
+     * Executes top-level statements in order and retains global bindings between calls.
+     * @param program the semantically checked program
+     * @throws RuntimeError if execution encounters a language-level error
+     */
     public void run(Program program) {
         try {
             for (Stmt statement : program.getStatements()) {

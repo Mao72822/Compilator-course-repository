@@ -35,11 +35,19 @@ public class SyntaxAnalyzer {
             Token.Type.IDENTIFIER
     );
 
+    /**
+     * Creates a parser positioned at the first token.
+     * @param tokens the tokens in source order, terminated by {@link Token.Type#EOF}
+     */
     public SyntaxAnalyzer(List<Token> tokens) {
         this.tokens = tokens;
     }
 
-    /** Program : Block EOF */
+    /**
+     * Parses a complete Project D program.
+     * @return the root of the syntax tree
+     * @throws SyntaxException if the tokens do not match the grammar
+     */
     public Program parse() {
         List<Stmt> statements = parseBlock(Set.of(Token.Type.EOF));
         expect(Token.Type.EOF, "expected end of file");

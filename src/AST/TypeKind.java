@@ -1,15 +1,21 @@
 package AST;
 
-/**
- * Result of a {@code is} type test (grammar.md section 6.2).
- */
+/** The types available in Project D and accepted by the {@code is} operator. */
 public enum TypeKind {
+    /** Integer values. */
     INT,
+    /** Floating-point values. */
     REAL,
+    /** Boolean values. */
     BOOL,
+    /** String values. */
     STRING,
+    /** The absence of a value. */
     NONE,
+    /** Array values. */
     ARRAY,
+    /** Tuple values. */
     TUPLE,
+    /** Function values. */
     FUNC
 }

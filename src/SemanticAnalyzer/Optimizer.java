@@ -21,10 +21,19 @@ public class Optimizer {
 
     private final Set<VarDef> unusedVariables;
 
+    /**
+     * Creates an optimizer configured with the results of semantic analysis.
+     * @param unusedVariables the unused declaration nodes reported by {@link SemanticChecker#getUnusedVariables()}
+     */
     public Optimizer(Set<VarDef> unusedVariables) {
         this.unusedVariables = unusedVariables;
     }
 
+    /**
+     * Applies constant folding, control-flow simplification, and unused-declaration elimination.
+     * @param program the program that passed semantic analysis
+     * @return the optimized program
+     */
     public Program optimize(Program program) {
         return new Program(optimizeBlock(program.getStatements()), program.getLine(), program.getColumn());
     }

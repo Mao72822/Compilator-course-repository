@@ -20,6 +20,11 @@ public final class AstPrinter {
     private AstPrinter() {
     }
 
+    /**
+     * Formats a program as an indented tree.
+     * @param program the program to render
+     * @return the tree as plain text
+     */
     public static String print(Program program) {
         AstPrinter printer = new AstPrinter();
         printer.line(0, "Program");

@@ -23,7 +23,13 @@ public final class Operations {
     // Type rules
     // ------------------------------------------------------------------
 
-    /** Result type of {@code left op right}, or null if the operation is not allowed. */
+    /**
+     * Computes the result type from the operand types.
+     * @param op the binary operator
+     * @param left the left operand type
+     * @param right the right operand type
+     * @return the result type, or {@code null} for an invalid operand combination
+     */
     public static TypeKind binaryType(BinaryOp op, TypeKind left, TypeKind right) {
         boolean numbers = isNumber(left) && isNumber(right);
         return switch (op) {
@@ -42,7 +48,12 @@ public final class Operations {
         };
     }
 
-    /** Result type of {@code op operand}, or null if the operation is not allowed. */
+    /**
+     * Computes the result type from the operand types.
+     * @param op the unary operator
+     * @param operand the operand type
+     * @return the result type, or {@code null} for an invalid operand type
+     */
     public static TypeKind unaryType(UnaryOp op, TypeKind operand) {
         return switch (op) {
             case PLUS, MINUS -> isNumber(operand) ? operand : null;
@@ -50,7 +61,11 @@ public final class Operations {
         };
     }
 
-    /** True for operators whose result is always bool (if the operation succeeds). */
+    /**
+     * Checks the operator's result category.
+     * @param op the binary operator
+     * @return whether the result type of a valid operation is always Boolean
+     */
     public static boolean returnsBool(BinaryOp op) {
         return switch (op) {
             case ADD, SUB, MUL, DIV -> false;
@@ -62,6 +77,15 @@ public final class Operations {
     // Value rules
     // ------------------------------------------------------------------
 
+    /**
+     * Evaluates a binary operator on already evaluated simple values.
+     * @param op the binary operator
+     * @param left the left operand value
+     * @param right the right operand value
+     * @return the computed value
+     * @throws OperationException if the operation is invalid or divides by zero
+     * @throws IllegalArgumentException if an operand is outside the supported simple value types
+     */
     public static Object binary(BinaryOp op, Object left, Object right) {
         TypeKind leftType = typeOf(left);
         TypeKind rightType = typeOf(right);
@@ -109,6 +133,14 @@ public final class Operations {
         };
     }
 
+    /**
+     * Evaluates a unary operator on already evaluated simple values.
+     * @param op the unary operator
+     * @param operand the operand value
+     * @return the computed value
+     * @throws OperationException if the operation is invalid
+     * @throws IllegalArgumentException if an operand is outside the supported simple value types
+     */
     public static Object unary(UnaryOp op, Object operand) {
         TypeKind type = typeOf(operand);
         if (unaryType(op, type) == null) {
@@ -121,6 +153,12 @@ public final class Operations {
         };
     }
 
+    /**
+     * Identifies the D type of a simple value.
+     * @param value a {@link Long}, {@link Double}, {@link String}, or {@link Boolean}
+     * @return the corresponding D type
+     * @throws IllegalArgumentException if the value has another representation
+     */
     public static TypeKind typeOf(Object value) {
         if (value instanceof Long) return TypeKind.INT;
         if (value instanceof Double) return TypeKind.REAL;
@@ -133,10 +171,20 @@ public final class Operations {
     // Names for error messages
     // ------------------------------------------------------------------
 
+    /**
+     * Formats a type for display.
+     * @param type the D type
+     * @return the lowercase type name
+     */
     public static String typeName(TypeKind type) {
         return type.name().toLowerCase();
     }
 
+    /**
+     * Returns the operator spelling used in source text.
+     * @param op the binary operator
+     * @return the operator spelling
+     */
     public static String symbol(BinaryOp op) {
         return switch (op) {
             case ADD -> "+";
@@ -155,6 +203,11 @@ public final class Operations {
         };
     }
 
+    /**
+     * Returns the operator spelling used in source text.
+     * @param op the unary operator
+     * @return the operator spelling
+     */
     public static String symbol(UnaryOp op) {
         return switch (op) {
             case PLUS -> "+";

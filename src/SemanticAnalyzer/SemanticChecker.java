@@ -10,13 +10,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Walks the AST once and reports semantic errors and warnings
- * (the full list is in docs/semantics.md, sections 3 and 5).
- * <p>
- * It also remembers which variables are never used, so that the
- * {@link Optimizer} can remove them.
- */
+/** Checks an AST for semantic errors and warnings and tracks unused declarations. */
 public class SemanticChecker {
 
     private final List<Message> messages = new ArrayList<>();
@@ -27,6 +21,10 @@ public class SemanticChecker {
     private int loopDepth = 0;
     private boolean insideFunction = false;
 
+    /**
+     * Checks the program and sorts accumulated diagnostics by source position.
+     * @param program the program to analyze
+     */
     public void check(Program program) {
         enterScope();
         checkStatements(program.getStatements());
@@ -34,15 +32,26 @@ public class SemanticChecker {
         messages.sort(Comparator.comparingInt(Message::line).thenComparingInt(Message::column));
     }
 
+    /**
+     * Returns the checker's diagnostics.
+     * @return the live list of errors and warnings
+     */
     public List<Message> getMessages() {
         return messages;
     }
 
+    /**
+     * Tests whether checking produced a semantic error.
+     * @return whether at least one diagnostic is an error
+     */
     public boolean hasErrors() {
         return messages.stream().anyMatch(Message::isError);
     }
 
-    /** Variables that are declared but never read nor assigned after the declaration. */
+    /**
+     * Returns declarations with no reads or assignments after initialization.
+     * @return the live set of unused declarations, compared by node identity
+     */
     public Set<VarDef> getUnusedVariables() {
         return unusedVariables;
     }
