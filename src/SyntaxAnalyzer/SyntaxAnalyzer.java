@@ -17,35 +17,12 @@ public class SyntaxAnalyzer {
             Token.Type.SEMICOLON, Token.Type.NEWLINE
     );
 
-    private static final Set<Token.Type> STATEMENT_STARTS = Set.of(
-            Token.Type.VAR,
-            Token.Type.IF,
-            Token.Type.WHILE,
-            Token.Type.FOR,
-            Token.Type.LOOP,
-            Token.Type.EXIT,
-            Token.Type.RETURN,
-            Token.Type.PRINT,
-            Token.Type.IDENTIFIER
-    );
-
     /**
      * Creates a parser positioned at the first token.
      * @param tokens the tokens in source order, terminated by {@link Token.Type#EOF}
      */
     public SyntaxAnalyzer(List<Token> tokens) {
         this.tokens = tokens;
-    }
-
-    /**
-     * Parses a complete Project D program.
-     * @return the root of the syntax tree
-     * @throws SyntaxException if the tokens do not match the grammar
-     */
-    public Program parse() {
-        List<Stmt> statements = parseBlock(Set.of(Token.Type.EOF));
-        expect(Token.Type.EOF, "expected end of file");
-        return new Program(statements, peek().getLine(), peek().getColumn());
     }
 
     // ------------------------------------------------------------------

@@ -19,15 +19,6 @@ public class Optimizer {
         this.unusedVariables = unusedVariables;
     }
 
-    /**
-     * Builds an optimized tree from a program that passed semantic analysis.
-     * @param program the semantically checked program
-     * @return the optimized program
-     */
-    public Program optimize(Program program) {
-        return new Program(optimizeBlock(program.getStatements()), program.getLine(), program.getColumn());
-    }
-
     // ------------------------------------------------------------------
     // Statements
     // ------------------------------------------------------------------
