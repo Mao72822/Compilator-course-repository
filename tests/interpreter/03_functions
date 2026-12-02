@@ -1,0 +1,45 @@
+// Functions: recursion, closures, return without a value
+
+var fact := func(n) is
+    if n <= 1 then
+        return 1
+    end
+    return n * fact(n - 1)
+end
+print "fact(10) = ", fact(10)   // fact(10) = 3628800
+
+var sum := func(n) is
+    if n = 0 then
+        return 0
+    end
+    return n + sum(n - 1)
+end
+print "sum(100) = ", sum(100)   // sum(100) = 5050
+
+var makeCounter := func() is
+    var count := 0
+    return func() is
+        count := count + 1
+        return count
+    end
+end
+var c1 := makeCounter()
+var c2 := makeCounter()
+print c1(), c1(), c1()          // 1 2 3
+print c2()                      // 1
+
+var base := 100
+var addBase := func(x) => x + base
+base := 200
+print addBase(17)                // 201
+
+var nothing := func() is
+    print "side effect"         // side effect
+end
+print nothing() is none         // true
+
+var early := func(x) is
+    if x > 0 => return
+    print "not positive"
+end
+print early(5)                  // none

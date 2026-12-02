@@ -1,0 +1,5 @@
+// Runtime errors in calls
+
+var f := func(x, y) => x + y
+print f(1, 2)                   // 3
+print f(1)                      // runtime error [line 5 symbol 8] the function expects 2 argument(s), found 1

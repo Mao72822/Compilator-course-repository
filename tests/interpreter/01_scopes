@@ -1,0 +1,26 @@
+// Scopes: shadowing, a new scope for every block and loop iteration
+
+var x := 1
+if true then
+    var x := 2
+    print "inner x = ", x       // inner x = 2
+end
+print "outer x = ", x           // outer x = 1
+
+var y := 10
+if y > 5 then
+    y := y + 1
+end
+print "y = ", y                 // y = 11
+
+var z := 5
+var w := z + 1, z2 := w * 2
+print w, z2                     // 6 12
+
+var n
+print n, n is none              // none true
+
+for i in 1..2 loop
+    var k := i * 10
+    print k                     // 10
+end                             // 20

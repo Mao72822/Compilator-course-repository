@@ -1,0 +1,4 @@
+// Runtime error: recursion without an end
+
+var f := func(n) => f(n + 1)
+print f(1)                      // runtime error: too deep recursion

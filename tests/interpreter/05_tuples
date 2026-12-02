@@ -1,0 +1,12 @@
+// Tuples: access, changing an element, concatenation
+
+var p := {name := "Bob", age := 25, "extra"}
+print p.name, p.2, p.3          // Bob 25 extra
+
+p.age := p.age + 1
+p.3 := "changed"
+print p                         // {name:="Bob", age:=26, "changed"}
+
+var q := p + {city := "Kazan"}
+print q.city, q.4               // Kazan Kazan
+print p = {name := "Bob", age := 26, "changed"}     // true

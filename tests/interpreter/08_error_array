@@ -1,0 +1,5 @@
+// Runtime error: reading an element that does not exist
+
+var a := [1, 2, 3]
+print a[3]                      // 3
+print a[4]                      // runtime error [line 5 symbol 8] array has no element with index 4
