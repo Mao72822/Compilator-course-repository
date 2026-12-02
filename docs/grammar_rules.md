@@ -1,4 +1,4 @@
-# Project D — Grammar Rules
+# Grammar Rules
 
 `{ X }` = 0 or more times, `[ X ]` = optional, `|` = or.
 Tokens in quotes are symbols: `'('`, `':='` ...
