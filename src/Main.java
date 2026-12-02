@@ -13,13 +13,17 @@ import SyntaxAnalyzer.SyntaxException;
 static final boolean PRINT_TOKENS = false;
 static final boolean PRINT_AST = true;
 
-// Without arguments runs all tests. With arguments runs only the given files
-
-static final List<String> TESTS = List.of("tests/interpreter/03_functions",
-        "tests/interpreter/04_arrays", "tests/interpreter/06_error_operation");
+// Comment or uncomment individual lines to select tests. Arguments override this list.
+// An empty selection runs the full suite.
+static final String[] TESTS = {
+        "tests/13",
+        //"tests/interpreter/03_functions",
+        //"tests/14",
+        //"tests/interpreter/10_error_call",
+};
 
 void main(String[] args) throws IOException {
-    List<String> chosen = args.length > 0 ? List.of(args) : TESTS;
+    List<String> chosen = args.length > 0 ? List.of(args) : List.of(TESTS);
     List<Path> files = new ArrayList<>();
     if (!chosen.isEmpty()) {
         for (String test : chosen) {
