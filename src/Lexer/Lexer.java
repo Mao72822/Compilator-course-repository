@@ -39,10 +39,6 @@ public class Lexer {
         KEYWORDS.put("func", Token.Type.FUNC);
     }
 
-    /**
-     * Creates a lexer positioned at the start of the source.
-     * @param input the source text to scan
-     */
     public Lexer(String input) {
         this.input = input;
     }

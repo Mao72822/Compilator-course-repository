@@ -4,16 +4,7 @@ import AST.BinaryOp;
 import AST.TypeKind;
 import AST.UnaryOp;
 
-/**
- * The rules of the Project D operators (docs/semantics.md, section 4).
- * <p>
- * The semantic checker uses the type rules, the optimizer uses the value rules
- * for constant folding. The interpreter should use the same class, so that
- * folded and interpreted code always give the same result.
- * <p>
- * Values are plain Java objects: {@code Long} (int), {@code Double} (real),
- * {@code String} and {@code Boolean}. Arrays and tuples are not handled here.
- */
+/** Operator type rules for semantic analysis and scalar evaluation shared by the optimizer and interpreter. */
 public final class Operations {
 
     private Operations() {
@@ -61,11 +52,6 @@ public final class Operations {
         };
     }
 
-    /**
-     * Checks the operator's result category.
-     * @param op the binary operator
-     * @return whether the result type of a valid operation is always Boolean
-     */
     public static boolean returnsBool(BinaryOp op) {
         return switch (op) {
             case ADD, SUB, MUL, DIV -> false;
@@ -153,12 +139,6 @@ public final class Operations {
         };
     }
 
-    /**
-     * Identifies the D type of a simple value.
-     * @param value a {@link Long}, {@link Double}, {@link String}, or {@link Boolean}
-     * @return the corresponding D type
-     * @throws IllegalArgumentException if the value has another representation
-     */
     public static TypeKind typeOf(Object value) {
         if (value instanceof Long) return TypeKind.INT;
         if (value instanceof Double) return TypeKind.REAL;
@@ -171,20 +151,10 @@ public final class Operations {
     // Names for error messages
     // ------------------------------------------------------------------
 
-    /**
-     * Formats a type for display.
-     * @param type the D type
-     * @return the lowercase type name
-     */
     public static String typeName(TypeKind type) {
         return type.name().toLowerCase();
     }
 
-    /**
-     * Returns the operator spelling used in source text.
-     * @param op the binary operator
-     * @return the operator spelling
-     */
     public static String symbol(BinaryOp op) {
         return switch (op) {
             case ADD -> "+";
@@ -203,11 +173,6 @@ public final class Operations {
         };
     }
 
-    /**
-     * Returns the operator spelling used in source text.
-     * @param op the unary operator
-     * @return the operator spelling
-     */
     public static String symbol(UnaryOp op) {
         return switch (op) {
             case PLUS -> "+";

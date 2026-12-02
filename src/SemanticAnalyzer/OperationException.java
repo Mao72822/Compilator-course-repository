@@ -6,10 +6,6 @@ package SemanticAnalyzer;
  */
 public class OperationException extends RuntimeException {
 
-    /**
-     * Creates an exception with a diagnostic message.
-     * @param message the error description
-     */
     public OperationException(String message) {
         super(message);
     }

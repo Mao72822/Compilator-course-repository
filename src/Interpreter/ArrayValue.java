@@ -10,14 +10,9 @@ public final class ArrayValue {
 
     private final TreeMap<Long, Object> elements = new TreeMap<>();
 
-    /** Creates an empty array. */
     public ArrayValue() {
     }
 
-    /**
-     * Creates a densely indexed array.
-     * @param values the values to store at consecutive indices starting at one
-     */
     public ArrayValue(List<Object> values) {
         long key = 1;
         for (Object value : values) {
@@ -26,11 +21,6 @@ public final class ArrayValue {
         }
     }
 
-    /**
-     * Checks whether an index is present.
-     * @param index the array index
-     * @return whether the index is present
-     */
     public boolean has(long index) {
         return elements.containsKey(index);
     }
@@ -44,35 +34,21 @@ public final class ArrayValue {
         return elements.get(index);
     }
 
-    /**
-     * Stores a value at an index, adding the index if needed.
-     * @param index the array index
-     * @param value the value to store
-     */
     public void set(long index, Object value) {
         elements.put(index, value);
     }
 
-    /**
-     * Exposes the stored values.
-     * @return a live view in ascending index order
-     */
+    /** {@return a live view of values in ascending index order} */
     public Collection<Object> values() {
         return elements.values();
     }
 
-    /**
-     * Exposes the stored indices and their values.
-     * @return a live view of entries in ascending index order
-     */
+    /** {@return a live view of index-value entries in ascending index order} */
     public Collection<Map.Entry<Long, Object>> entries() {
         return elements.entrySet();
     }
 
-    /**
-     * Checks whether the array is dense.
-     * @return whether the indices form a consecutive sequence starting at one, or the array is empty
-     */
+    /** {@return whether the indices form a consecutive sequence starting at one, or the array is empty} */
     public boolean hasNoGaps() {
         return elements.isEmpty() || (elements.firstKey() == 1 && elements.lastKey() == elements.size());
     }

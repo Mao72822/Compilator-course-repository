@@ -13,18 +13,10 @@ public final class Scope {
     private final Scope parent;
     private final Map<String, Symbol> symbols = new LinkedHashMap<>();
 
-    /**
-     * Creates a symbol table for one lexical scope.
-     * @param parent the enclosing scope, or {@code null} for the outermost scope
-     */
     public Scope(Scope parent) {
         this.parent = parent;
     }
 
-    /**
-     * Returns the enclosing scope.
-     * @return the parent scope, or {@code null} at the root
-     */
     public Scope getParent() {
         return parent;
     }
@@ -57,10 +49,7 @@ public final class Scope {
         return null;
     }
 
-    /**
-     * Returns the symbols declared directly in this scope.
-     * @return a live view in declaration order
-     */
+    /** {@return a live view of symbols declared in this scope, in declaration order} */
     public Collection<Symbol> getSymbols() {
         return symbols.values();
     }

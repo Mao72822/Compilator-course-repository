@@ -19,7 +19,6 @@ public final class TupleValue {
         this.values = values;
     }
 
-    /** {@return the number of tuple elements} */
     public int size() {
         return values.size();
     }
@@ -33,20 +32,10 @@ public final class TupleValue {
         return names.get(index - 1);
     }
 
-    /**
-     * Looks up an element value.
-     * @param index the one-based tuple position
-     * @return the stored value
-     */
     public Object get(int index) {
         return values.get(index - 1);
     }
 
-    /**
-     * Replaces an element value.
-     * @param index the one-based tuple position
-     * @param value the new runtime value
-     */
     public void set(int index, Object value) {
         values.set(index - 1, value);
     }
@@ -60,10 +49,7 @@ public final class TupleValue {
         return names.indexOf(name) + 1;
     }
 
-    /**
-     * Exposes the tuple's backing list.
-     * @return the stored values in tuple order
-     */
+    /** {@return the backing list of values in tuple order} */
     public List<Object> values() {
         return values;
     }

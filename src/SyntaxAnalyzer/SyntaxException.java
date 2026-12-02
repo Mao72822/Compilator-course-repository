@@ -6,10 +6,6 @@ package SyntaxAnalyzer;
  */
 public class SyntaxException extends RuntimeException {
 
-    /**
-     * Creates an exception with a diagnostic message.
-     * @param message the error description
-     */
     public SyntaxException(String message) {
         super(message);
     }

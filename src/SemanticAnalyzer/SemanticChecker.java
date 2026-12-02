@@ -10,7 +10,13 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
-/** Checks an AST for semantic errors and warnings and tracks unused declarations. */
+/**
+ * Walks the AST once and reports semantic errors and warnings
+ * (the full list is in docs/semantics.md, sections 3 and 5).
+ * <p>
+ * It also remembers which variables are never used, so that the
+ * {@link Optimizer} can remove them.
+ */
 public class SemanticChecker {
 
     private final List<Message> messages = new ArrayList<>();
@@ -22,7 +28,7 @@ public class SemanticChecker {
     private boolean insideFunction = false;
 
     /**
-     * Checks the program and sorts accumulated diagnostics by source position.
+     * Checks a program and sorts diagnostics by source position. Use a fresh checker for each program.
      * @param program the program to analyze
      */
     public void check(Program program) {
@@ -32,18 +38,11 @@ public class SemanticChecker {
         messages.sort(Comparator.comparingInt(Message::line).thenComparingInt(Message::column));
     }
 
-    /**
-     * Returns the checker's diagnostics.
-     * @return the live list of errors and warnings
-     */
+    /** {@return the live list of diagnostics} */
     public List<Message> getMessages() {
         return messages;
     }
 
-    /**
-     * Tests whether checking produced a semantic error.
-     * @return whether at least one diagnostic is an error
-     */
     public boolean hasErrors() {
         return messages.stream().anyMatch(Message::isError);
     }
@@ -95,7 +94,6 @@ public class SemanticChecker {
     // Statements
     // ------------------------------------------------------------------
 
-    /** Checks a block that opens a new scope (then/else part, loop body). */
     private void checkBlock(List<Stmt> statements) {
         enterScope();
         checkStatements(statements);

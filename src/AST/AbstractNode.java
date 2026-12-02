@@ -11,11 +11,6 @@ public abstract class AbstractNode implements Node {
     private final int line;
     private final int column;
 
-    /**
-     * Stores the source position for a node.
-     * @param line the one-based source line
-     * @param column the one-based source column
-     */
     protected AbstractNode(int line, int column) {
         this.line = line;
         this.column = column;

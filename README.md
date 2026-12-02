@@ -36,13 +36,3 @@
 12. Optimization: unused variables
 
 The rules are described in `docs/semantics.md`.
-
-## Java API documentation
-
-Run the following command from the repository root with `javadoc` from JDK 23 or later on your PATH.
-
-```powershell
-javadoc -encoding UTF-8 -d out/javadoc -sourcepath src -subpackages AST:Lexer:SyntaxAnalyzer:SemanticAnalyzer:Interpreter
-```
-
-Open `out/javadoc/index.html` to browse the lexer, syntax tree, parser, semantic checker, optimizer, and interpreter APIs.

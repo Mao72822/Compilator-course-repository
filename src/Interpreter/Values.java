@@ -32,11 +32,6 @@ public final class Values {
         };
     }
 
-    /**
-     * Formats a runtime value's type for display.
-     * @param value the runtime value
-     * @return the lowercase type name
-     */
     public static String typeName(Object value) {
         return typeOf(value).name().toLowerCase();
     }
