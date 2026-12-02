@@ -35,8 +35,6 @@
 11. Optimization: dead code after `return` / `exit`
 12. Optimization: unused variables
 
-The rules are described in `docs/semantics.md`.
-
 ### Interpreter tests (`tests/interpreter/`)
 1. Variable scopes, shadowing, and default initialization to `none`
 2. Loops over ranges and tuples, nested `exit`, and `while`

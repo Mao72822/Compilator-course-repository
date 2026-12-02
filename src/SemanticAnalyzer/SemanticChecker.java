@@ -12,7 +12,6 @@ import java.util.Set;
 
 /**
  * Walks the AST once and reports semantic errors and warnings
- * (the full list is in docs/semantics.md, sections 3 and 5).
  * <p>
  * It also remembers which variables are never used, so that the
  * {@link Optimizer} can remove them.
