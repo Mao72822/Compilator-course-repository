@@ -16,10 +16,11 @@ static final boolean PRINT_AST = true;
 // Comment or uncomment individual lines to select tests. Arguments override this list.
 // An empty selection runs the full suite.
 static final String[] TESTS = {
-        "tests/13",
+        //"tests/13",
         //"tests/interpreter/03_functions",
-        //"tests/14",
-        //"tests/interpreter/10_error_call",
+        "tests/3",
+        "tests/semantic/11_dead_code",
+        "tests/interpreter/12_error_recursion",
 };
 
 void main(String[] args) throws IOException {
