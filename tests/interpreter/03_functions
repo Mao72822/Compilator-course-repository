@@ -31,7 +31,7 @@ print c2()                      // 1
 var base := 100
 var addBase := func(x) => x + base
 base := 200
-print addBase(17)                // 201
+print addBase(17)                // 217
 
 var nothing := func() is
     print "side effect"         // side effect
